@@ -1,0 +1,140 @@
+.customer-coupons {
+    padding: 35px 6%;
+    min-height: 70vh;
+    background: #fff;
+}
+
+.customer-coupons h2 {
+    font-size: 27px;
+    font-weight: 700;
+    color: #222;
+    margin-bottom: 6px;
+}
+
+.coupons-subtitle {
+    color: #888;
+    font-size: 14px;
+    margin-bottom: 28px;
+}
+
+.customer-coupon-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(235px, 280px));
+    gap: 20px;
+    align-items: stretch;
+}
+
+.customer-coupon-card {
+    position: relative;
+    padding: 19px;
+    border: 1px solid #eee;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.045);
+    transition: all 0.3s ease;
+    overflow: hidden;
+}
+
+.customer-coupon-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 4px;
+    background: #e63946;
+}
+
+.customer-coupon-card:hover {
+    transform: translateY(-4px);
+    border-color: #f3b5ba;
+    box-shadow: 0 8px 22px rgba(230, 57, 70, 0.10);
+}
+
+.coupon-discount {
+    display: inline-block;
+    background: #fff0f1;
+    color: #e63946;
+    padding: 7px 12px;
+    border-radius: 6px;
+    font-size: 17px;
+    font-weight: 800;
+    margin-bottom: 13px;
+    margin-right: 10px;
+}
+
+.customer-coupon-card h3 {
+    display: inline-block;
+    color: #222;
+    font-size: 19px;
+    font-weight: 750;
+    letter-spacing: 1px;
+    background: #f7f7f7;
+    padding: 7px 12px;
+    border: 1px dashed #ccc;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    margin-left: 5px;
+}
+
+.customer-coupon-card p {
+    color: #777;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 16px;
+    min-height: 38px;
+}
+
+.coupon-details {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    padding: 12px 0;
+    border-top: 1px solid #f0f0f0;
+    font-size: 12px;
+    color: #555;
+}
+
+.coupon-validity {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 5px;
+    border-top: 1px solid #f0f0f0;
+    padding-top: 12px;
+    margin-top: 3px;
+    font-size: 12px;
+    color: #888;
+}
+
+.coupons-loading,
+.no-coupons {
+    text-align: center;
+    padding: 45px 20px;
+    color: #777;
+    font-size: 15px;
+}
+
+.coupon-error {
+    color: #e63946;
+    margin-bottom: 20px;
+    font-size: 14px;
+}
+
+@media (max-width: 600px) {
+    .customer-coupons {
+        padding: 25px 5%;
+    }
+
+    .customer-coupons h2 {
+        font-size: 23px;
+    }
+
+    .customer-coupon-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .customer-coupon-card {
+        max-width: 100%;
+    }
+}

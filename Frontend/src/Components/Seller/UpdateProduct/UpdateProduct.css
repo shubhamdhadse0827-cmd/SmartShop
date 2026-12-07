@@ -1,0 +1,382 @@
+/* =========================================
+   ADD PRODUCT PAGE
+========================================= */
+
+.add-product-page {
+    width: 100%;
+    min-height: 100vh;
+    background: #f7f8f7;
+    color: #171717;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+
+/* =========================================
+   TOPBAR
+========================================= */
+
+.add-product-page .seller-topbar {
+    width: 100%;
+    min-height: 90px;
+    padding: 18px 30px;
+    background: #fff;
+    border-bottom: 1px solid #eee;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.add-product-page .seller-topbar h2 {
+    margin: 0 0 6px;
+    font-size: 23px;
+}
+
+.add-product-page .seller-topbar p {
+    margin: 0;
+    color: #888;
+    font-size: 13px;
+}
+
+/* =========================================
+   FORM CONTENT
+========================================= */
+
+.add-product-content {
+    width: 100%;
+    max-width: 1150px;
+    padding: 22px 30px;
+    margin: auto;
+}
+
+.form-card {
+    width: 100%;
+    background: #fff;
+    padding: 22px 24px;
+    border: 1px solid #eee;
+    border-radius: 9px;
+    margin-bottom: 18px;
+}
+
+.form-card-heading {
+    margin-bottom: 20px;
+}
+
+.form-card-heading h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+}
+
+.form-card-heading p {
+    margin: 0;
+    color: #999;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   PRODUCT INPUTS
+========================================= */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 22px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group label,
+.image-field > label:first-child {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+.form-group label span,
+.image-field label span {
+    color: #ff4141;
+}
+
+
+/* INPUT, TEXTAREA AND SELECT */
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    outline: none;
+    font-size: 13px;
+    font-family: inherit;
+    color: #333;
+    background: #fff;
+    transition: .2s;
+}
+
+
+/* INPUT AND SELECT HEIGHT */
+
+.form-group input,
+.form-group select {
+    height: 39px;
+}
+
+
+/* DROPDOWN */
+
+.form-group select {
+    cursor: pointer;
+}
+
+
+/* TEXTAREA */
+
+.form-group textarea {
+    min-height: 75px;
+    resize: vertical;
+}
+
+
+/* FOCUS EFFECT */
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: #ff4141;
+    box-shadow: 0 0 0 2px #ff414120;
+}
+
+/* =========================================
+   DESCRIPTION
+========================================= */
+
+.description-group {
+    margin-top: 18px;
+}
+
+.description-group small {
+    text-align: right;
+    color: #999;
+    font-size: 11px;
+}
+
+
+/* =========================================
+   IMAGE SECTION
+========================================= */
+
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+}
+
+.image-field {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.image-field > label:first-child {
+    font-size: 13px;
+    font-weight: 600;
+    color: #333;
+}
+
+
+/* CHOOSE IMAGE BUTTON */
+
+.image-upload-btn {
+    width: 100%;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #fff0f0;
+    color: #ff4141;
+
+    border: 1px dashed #ff4141;
+    border-radius: 5px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: .3s;
+}
+
+.image-upload-btn:hover {
+    background: #ff4141;
+    color: #fff;
+}
+
+
+/* IMAGE PREVIEW */
+
+.image-preview {
+    width: 100%;
+    height: 125px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f7f8f7;
+    border: 1px solid #eee;
+    border-radius: 6px;
+
+    overflow: hidden;
+}
+
+.image-preview img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.selected-image-name {
+    margin: 0;
+    color: #888;
+    font-size: 11px;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+
+/* =========================================
+   ERROR MESSAGE
+========================================= */
+
+.form-error {
+    color: #e53935;
+    background: #fff0f0;
+    padding: 10px 14px;
+    border-radius: 5px;
+    font-size: 13px;
+    margin-bottom: 15px;
+}
+
+
+/* =========================================
+   ACTION BUTTONS
+========================================= */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 18px;
+}
+
+.form-actions button {
+    padding: 10px 22px;
+    border-radius: 5px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: .3s;
+}
+
+.reset-btn {
+    background: #fff;
+    color: #555;
+    border: 1px solid #ddd;
+}
+
+.reset-btn:hover {
+    background: #f1f1f1;
+}
+
+.submit-btn {
+    background: #ff4141;
+    color: #fff;
+    border: 1px solid #ff4141;
+}
+
+.submit-btn:hover {
+    background: #e63636;
+}
+
+/* SUCCESS AND ERROR MESSAGE */
+
+.form-message {
+    width: 100%;
+    padding: 13px 16px;
+    margin: 15px 0;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+.form-message.success {
+    color: #16733c;
+    background: #e8f7ed;
+    border: 1px solid #a8dfb9;
+}
+
+.form-message.error {
+    color: #c62828;
+    background: #fff0f0;
+    border: 1px solid #f2b5b5;
+}
+
+/* DISABLED BUTTON */
+
+.submit-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 768px) {
+
+    .add-product-content {
+        padding: 18px;
+    }
+
+    .image-grid {
+        gap: 12px;
+    }
+
+    .image-preview {
+        height: 100px;
+    }
+}
+
+
+@media (max-width: 550px) {
+
+    .add-product-page .seller-topbar {
+        padding: 15px;
+    }
+
+    .form-grid,
+    .image-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-card {
+        padding: 17px;
+    }
+
+    .form-actions button {
+        padding: 10px 14px;
+    }
+}
+

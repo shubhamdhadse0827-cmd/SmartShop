@@ -1,0 +1,116 @@
+.item{
+    width: 100%;   
+    max-width: 220px; 
+    padding: 15px;
+    border-radius: 10px;
+    background: white;
+    text-align: center;
+    box-shadow: none;
+    border: 1px solid #eee;
+    transition: 0.3s ease;
+    position: relative;
+}
+
+.item-link {
+    text-decoration: none;
+    color: inherit;
+    display: block;
+}
+
+.item img{
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.item p{
+    margin: 6px 0px;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.item-prices{
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+}
+
+.item-price-new{
+    color: green;
+    font-size: 16px;
+    font-weight: 600;
+}
+
+.item:hover{
+    transform: scale(1.05);
+    /* transition: 0.6s; */
+    border: 1px solid #ccc;
+}
+
+/* === PRODUCT OFFER BADGE === */
+.item-offer-badge {
+    position: absolute;
+    top: 22px;
+    left: 22px;
+    background: #c62828;
+    color: white;
+    padding: 6px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 700;
+    z-index: 2;
+}
+
+/* === OLD PRICE === */
+.item-price-old {
+    color: #999;
+    text-decoration: line-through;
+    font-size: 14px;
+    font-weight: 500;
+}
+
+/* === MOBILE OFFER STYLING === */
+@media (max-width:768px){
+  .item{
+    padding: 5px;
+    border-radius: 6px;
+  }
+
+  .item img{
+    height: 90px;  
+  }
+
+  .item p{
+    font-size: 10px;
+    margin: 2px 0;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .item-prices{
+    flex-direction: column;
+    gap: 2px;
+    align-items: center;
+  }
+
+  .item-price-new{
+    font-size: 11px;
+  }
+  
+  .item-offer-badge {
+    top: 8px;
+    left: 8px;
+    padding: 3px 5px;
+    font-size: 9px;
+  }
+
+  .item-price-old {
+    font-size: 10px;
+  }
+}
+
+

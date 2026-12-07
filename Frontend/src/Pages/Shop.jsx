@@ -1,12 +1,10 @@
 import React from 'react'
-import Hero from '../Components/Hero/Hero'
-import Popular from '../Components/Popular/Popular'
-import Offers from '../Components/Offers/Offers'
-import NewCollections from '../NewCollections/NewCollections'
-import NewsLatter from '../Components/NewsLatter/NewsLatter'
-import Footer from '../Components/Footer/Footer'
-import Reviews from "../Components/Reviews/Reviews";
-import Assistent from '../Components/Assistent/Assistent'
+import Hero from '../Components/Customer/Hero/Hero';
+import Popular from '../Components/Customer/Popular/Popular';
+import Offers from '../Components/Customer/Offers/Offers';
+import NewCollections from '../Components/Customer/NewCollections/NewCollections';
+import Assistent from '../Components/Common/Assistent/Assistent';
+import ReviewsSlider from "../Components/Common/ReviewsSlider/ReviewsSlider";
 
 const Shop = () => {
   return (
@@ -15,11 +13,9 @@ const Shop = () => {
       <Popular/>
       <Offers/>
       <NewCollections/>
-      <Reviews/>
-      <NewsLatter/>  
+      <ReviewsSlider/>
       <Assistent/>
     </div>
   )
 }
-
-export default Shop
+export default Shop;

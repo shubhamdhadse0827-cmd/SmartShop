@@ -1,0 +1,660 @@
+/* === SMARTSHOP NAVBAR === */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 70px;
+    padding: 0 60px;
+    box-sizing: border-box;
+    background: linear-gradient(180deg, #ddf7ea, #ffffff 60%);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+/* === LOGO === */
+.nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-shrink: 0;
+}
+
+.nav-logo img {
+    height: 45px;
+    width: auto;
+}
+
+.nav-logo p {
+    margin: 0;
+    color: #171717;
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* === SEARCH BAR === */
+.nav-searchbar {
+    display: flex;
+    align-items: center;
+    width: 300px;
+    height: 38px;
+    margin: 0;
+    border: 1px solid #ddd;
+    border-radius: 30px;
+    overflow: hidden;
+    background: white;
+    box-sizing: border-box;
+}
+
+.nav-searchbar input,
+.nav-searchbar button {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    border: none;
+    outline: none;
+    box-sizing: border-box;
+}
+
+.nav-searchbar input {
+    flex: 1;
+    min-width: 0;
+    padding: 0 15px;
+    font-size: 14px;
+}
+
+.nav-searchbar button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 45px;
+    flex-shrink: 0;
+    background: #ff4141;
+    color: white;
+    cursor: pointer;
+}
+
+.nav-searchbar button:hover {
+    background: #e63636;
+}
+
+.nav-searchbar:focus-within {
+    border-color: #ff4141;
+    box-shadow: 0 0 5px rgba(255, 65, 65, 0.3);
+}
+
+/* === NAVIGATION MENU === */
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: 18px;
+    font-weight: 600;
+}
+
+.nav-menu li {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+
+.nav-menu li:hover {
+    color: #ff4141;
+}
+
+.nav-menu hr {
+    width: 80%;
+    height: 3px;
+    margin: 0;
+    border: none;
+    border-radius: 10px;
+    background: #ff4141;
+}
+
+.nav-sidebar-header {
+    display: none;
+}
+
+/* === LOGIN / CART / PROFILE === */
+.nav-login-cart {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin: 0;
+    flex-shrink: 0;
+}
+
+.nav-login-cart button {
+    padding: 8px 20px;
+    border: none;
+    border-radius: 30px;
+    background: #ff4141;
+    color: white;
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.nav-login-cart button:hover {
+    background: #e63636;
+}
+
+/* === Cart === */
+.cart-icon {
+    position: relative;
+}
+
+.cart-icon img {
+    display: block;
+    cursor: pointer;
+    transition: transform 0.3s;
+}
+
+.cart-icon img:hover {
+    transform: scale(1.1);
+}
+
+.nav-cart-count {
+    position: absolute;
+    top: -6px;
+    right: -8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ff4141;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+/* === Profile === */
+.profile-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-left: 0;
+    cursor: pointer;
+    color: #ff4141;
+    font-size: 30px;
+}
+
+.navbar-profile-image {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 2px solid #ff4141;
+    display: block;
+    transition: 0.3s ease;
+}
+
+.navbar-profile-image:hover {
+    transform: scale(1.08);
+}
+
+/* === PROFILE SIDEBAR === */
+.profile-sidebar {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 1000;
+    width: 240px;
+    height: 100vh;
+    padding: 20px;
+    box-sizing: border-box;
+    background: white;
+    box-shadow: -5px 0 20px rgba(0, 0, 0, 0.2);
+    animation: slideIn 0.3s ease;
+}
+
+@keyframes slideIn {
+    from {
+        right: -300px;
+    }
+
+    to {
+        right: 0;
+    }
+}
+
+.sidebar-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 30px;
+}
+
+.sidebar-header h3 {
+    margin: 0;
+    font-size: 18px;
+}
+
+.sidebar-header span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    color: black;
+    font-size: 22px;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+.sidebar-header span:hover {
+    background: rgba(255, 65, 65, 0.1);
+    color: #ff4141;
+    transform: rotate(90deg);
+}
+
+.sidebar-menu {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.sidebar-menu p {
+    padding: 0;
+    margin: 0;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.sidebar-menu p a {
+    display: block;
+    width: 100%;
+    padding: 12px 10px;
+    box-sizing: border-box;
+    color: inherit;
+    text-decoration: none;
+}
+
+.sidebar-menu p:hover {
+    background: #ff4141;
+    color: white;
+}
+
+.sidebar-menu .logout-menu-item {
+    padding: 12px 10px;
+}
+
+/* === HAMBURGER === */
+.hamburger {
+    display: none;
+    cursor: pointer;
+}
+
+.nav-close-btn {
+    display: none;
+}
+
+/* === LOGGED-IN NAVBAR SPACING === */
+@media (min-width: 769px) {
+
+    .navbar.logged-in {
+        justify-content: flex-start;
+        gap: 24px;
+    }
+
+    .navbar.logged-in .nav-searchbar {
+        flex-shrink: 0;
+    }
+
+    .navbar.logged-in .nav-menu {
+        flex: 1;
+        min-width: 0;
+        justify-content: space-between;
+        gap: 12px;
+        font-size: 17px;
+    }
+
+    .navbar.logged-in .nav-login-cart {
+        gap: 22px;
+        margin-left: 0;
+    }
+
+    .navbar.logged-in .profile-icon {
+        margin-left: 0;
+    }
+}
+
+/* === RESPONSIVE NAVBAR === */
+@media (max-width: 768px) {
+
+    .navbar {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        height: auto;
+        min-height: 102px;
+        padding: 8px 15px 12px;
+        row-gap: 10px;
+        position: relative;
+        background: linear-gradient(180deg, #ddf7ea, #ffffff 90%);
+    }
+
+    /* === Logo === */
+    .nav-logo {
+        gap: 9px;
+    }
+
+    .nav-logo img {
+        height: 36px;
+    }
+
+    .nav-logo p {
+        font-size: 20px;
+        letter-spacing: 0.5px;
+    }
+
+    /* === Hamburger === */
+    .hamburger {
+        display: block;
+        order: 2;
+        margin-left: 0;
+        color: #171717;
+        font-size: 24px;
+    }
+
+    /* === Login / Cart / Profile === */
+    .nav-login-cart {
+        order: 1;
+        gap: 20px;
+        padding: 0;
+        margin: 0;
+    }
+
+    .nav-login-cart button {
+        padding: 6px 12px;
+        font-size: 13px;
+    }
+
+    .cart-icon img {
+        height: 30px;
+    }
+
+     .nav-login-cart {
+        gap: 20px;
+    }
+
+    .profile-icon {
+        margin-left: 0;
+    }
+
+    .navbar-profile-image {
+        width: 36px;
+        height: 36px;
+    }
+
+    /* === Search === */
+    .nav-searchbar {
+        display: flex;
+        order: 3;
+        flex: 0 0 100%;
+        width: 100%;
+        height: 38px;
+        margin: 0;
+        border-radius: 25px;
+    }
+
+    .nav-searchbar input {
+        width: 100%;
+        min-width: 0;
+        padding: 0 15px;
+    }
+
+    .nav-searchbar button {
+        flex: 0 0 45px;
+    }
+
+    /* === Category Sidebar === */
+    .nav-menu {
+        position: fixed;
+        top: 0;
+        right: -240px;
+        z-index: 1000;
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        width: 240px;
+        height: 100vh;
+        padding: 20px;
+        box-sizing: border-box;
+        background: white;
+        box-shadow: -5px 0 20px rgba(0, 0, 0, 0.2);
+        transition: 0.3s ease;
+    }
+
+    .nav-menu.active {
+        right: 0;
+    }
+
+    .nav-sidebar-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        margin-bottom: 20px;
+    }
+
+    .nav-sidebar-header h3 {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 700;
+    }
+
+    .nav-sidebar-header span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        color: black;
+        font-size: 22px;
+        cursor: pointer;
+        transition: 0.3s ease;
+    }
+
+    .nav-sidebar-header span:hover {
+        background: rgba(255, 65, 65, 0.1);
+        color: #ff4141;
+        transform: rotate(90deg);
+    }
+
+    .nav-menu li {
+        display: flex;
+        align-items: flex-start;
+        justify-content: center;
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        box-sizing: border-box;
+        text-align: left;
+    }
+
+    .nav-menu li:hover {
+        background: #ff4141;
+        color: white;
+    }
+
+    .nav-menu li a {
+        text-decoration: none;
+        color: inherit;
+    }
+
+    .nav-menu hr {
+        display: none;
+    }
+
+    /* === Profile Sidebar Header === */
+    .sidebar-header {
+        margin-bottom: 20px;
+    }
+}
+
+/* =========================================
+   LOGOUT MENU ITEM
+========================================= */
+
+.sidebar-menu .logout-menu-item {
+    color: #ff4141;
+    font-weight: 600;
+}
+
+.sidebar-menu .logout-menu-item:hover {
+    background: #ff4141;
+    color: white;
+}
+
+/* =========================================
+   LOGOUT CONFIRMATION MODAL
+========================================= */
+
+.logout-modal-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 2000;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    background: rgba(0, 0, 0, 0.55);
+    backdrop-filter: blur(3px);
+}
+
+.logout-confirm-modal {
+    width: 100%;
+    max-width: 400px;
+    padding: 30px 25px;
+    border-radius: 14px;
+    background: #ffffff;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.2);
+    animation: logoutModalOpen 0.25s ease;
+    box-sizing: border-box;
+}
+
+@keyframes logoutModalOpen {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* Logout Icon */
+
+.logout-modal-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #fff0f0;
+    color: #ff4141;
+    font-size: 30px;
+    font-weight: 700;
+}
+
+/* Modal Heading */
+
+.logout-confirm-modal h2 {
+    margin: 0 0 12px;
+    color: #222222;
+    font-size: 23px;
+    font-weight: 700;
+}
+
+/* Modal Description */
+
+.logout-confirm-modal p {
+    margin: 0 0 25px;
+    color: #777777;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+/* Modal Buttons */
+
+.logout-modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.logout-modal-buttons button {
+    min-width: 115px;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s ease;
+}
+
+/* Cancel Button */
+
+.logout-cancel-btn {
+    background: #eeeeee;
+    color: #333333;
+}
+
+.logout-cancel-btn:hover {
+    background: #dddddd;
+}
+
+/* Confirm Logout Button */
+
+.logout-confirm-btn {
+    background: #ff4141;
+    color: white;
+}
+
+.logout-confirm-btn:hover {
+    background: #e63636;
+}
+
+/* Mobile Responsive */
+
+@media (max-width: 480px) {
+
+    .logout-confirm-modal {
+        max-width: 340px;
+        padding: 25px 18px;
+    }
+
+    .logout-confirm-modal h2 {
+        font-size: 21px;
+    }
+
+    .logout-modal-buttons button {
+        min-width: 105px;
+        padding: 10px 15px;
+    }
+}

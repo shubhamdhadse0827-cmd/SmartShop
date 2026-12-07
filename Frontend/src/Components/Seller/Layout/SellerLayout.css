@@ -1,0 +1,229 @@
+/* === MAIN LAYOUT === */
+.seller-dashboard {
+    width: 100%;
+    min-height: 100vh;
+    display: flex;
+    background: #f7f8f7;
+    color: #171717;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* === SIDEBAR === */
+.seller-sidebar {
+    width: 255px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border-right: 1px solid #eeeeee;
+    z-index: 10;
+}
+
+.seller-logo {
+    padding: 25px 24px;
+    border-bottom: 1px solid #eeeeee;
+}
+
+.seller-logo h2 {
+    margin: 0;
+    font-size: 26px;
+    font-weight: 700;
+    color: #171717;
+    letter-spacing: 0.5px;
+}
+
+.seller-logo h2 span {
+    color: #ff4141;
+}
+
+.seller-logo p {
+    margin: 7px 0 0;
+    color: #999999;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* === SIDEBAR LINKS === */
+.sidebar-links {
+    flex: 1;
+    padding: 22px 15px;
+    overflow-y: auto;
+}
+
+.sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 4px;
+    border-radius: 6px;
+    color: #555555;
+    font-size: 16px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.sidebar-link:hover,
+.sidebar-link.active {
+    background: #ff4141;
+    color: #ffffff;
+}
+
+/* === MAIN CONTENT === */
+.seller-main {
+    flex: 1;
+    min-width: 0;
+    background: #f7f8f7;
+}
+
+/* === LOGOUT BUTTON - SAME AS SIDEBAR LINKS === */
+.seller-sidebar button.sidebar-link.logout-btn {
+    background: transparent;
+    color: #555555;
+    border: none;
+    outline: none;
+    font-size: 16px;
+    font-weight: 600;
+    font-family: Arial, Helvetica, sans-serif;
+    text-align: left;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+}
+
+/* HOVER EFFECT */
+
+.seller-sidebar button.sidebar-link.logout-btn:hover {
+    background: #ff4141;
+    color: #ffffff;
+}
+
+/* === LOGOUT CONFIRMATION MODAL === */
+.logout-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.55);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 9999;
+    padding: 20px;
+}
+
+.logout-modal {
+    width: 100%;
+    max-width: 400px;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+    animation: logoutModalShow 0.25s ease;
+}
+
+.logout-icon {
+    width: 55px;
+    height: 55px;
+    margin: 0 auto 18px;
+    border-radius: 50%;
+    background: #ffe8e8;
+    color: #e53935;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    font-weight: bold;
+}
+
+.logout-modal h2 {
+    font-size: 22px;
+    color: #252525;
+    margin-bottom: 12px;
+}
+
+.logout-modal p {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.6;
+    margin-bottom: 25px;
+}
+
+.logout-modal-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.logout-modal-buttons button {
+    flex: 1;
+    padding: 11px 15px;
+    border: none;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.cancel-logout {
+    background: #eeeeee;
+    color: #333;
+}
+
+.cancel-logout:hover {
+    background: #dddddd;
+}
+
+.confirm-logout {
+    background: #e53935;
+    color: #ffffff;
+}
+
+.confirm-logout:hover {
+    background: #c62828;
+}
+
+@keyframes logoutModalShow {
+    from {
+        opacity: 0;
+        transform: scale(0.9);
+    }
+
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+    .seller-sidebar {
+        width: 190px;
+    }
+
+    .sidebar-link {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 550px) {
+    .seller-dashboard {
+        flex-direction: column;
+    }
+
+    .seller-sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+
+    .sidebar-bottom {
+        display: none;
+    }
+}

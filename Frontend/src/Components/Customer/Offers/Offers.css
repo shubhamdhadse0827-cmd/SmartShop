@@ -1,0 +1,257 @@
+/* SMARTSHOP EXCLUSIVE OFFERS */
+
+.offers {
+    width: 85%;
+    min-height: 370px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin: 20px auto;
+    padding: 25px 60px;
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    background: linear-gradient(120deg, #ddf7ea 0%, #f7fffb 55%, #ffffff 100%);
+    box-sizing: border-box;
+}
+
+/* LEFT CONTENT */
+
+.offers-left {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+    z-index: 2;
+}
+
+.offers-tag {
+    display: inline-block;
+    padding: 7px 13px;
+    background: #ffffff;
+    color: #26804e;
+    border: 1px solid #c8ead6;
+    border-radius: 30px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+.offers-left h1 {
+    margin: 3px 0;
+    color: #171717;
+    font-size: 43px;
+    font-weight: 800;
+    line-height: 1.15;
+}
+
+.offers-subtitle {
+    margin: 3px 0;
+    color: #555;
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 1.5;
+}
+
+.offers-highlight {
+    display: flex;
+    gap: 8px;
+    margin: 3px 0 7px;
+    font-size: 18px;
+    font-weight: 700;
+}
+
+.offers-highlight span:first-child {
+    color: #e63946;
+}
+
+.offers-highlight span:last-child {
+    color: #254b38;
+}
+
+/* BUTTON */
+
+.offers-left button {
+    min-width: 175px;
+    height: 45px;
+    padding: 0 20px;
+    background: #ff4141;
+    color: white;
+    font-size: 14px;
+    font-weight: 600;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.offers-left button span {
+    margin-left: 8px;
+    font-size: 19px;
+}
+
+.offers-left button:hover {
+    background: #dc3030;
+    transform: translateY(-3px);
+    box-shadow: 0 6px 15px rgba(255, 65, 65, 0.25);
+}
+
+/* RIGHT IMAGE */
+
+.offers-right {
+    flex: 1;
+    min-width: 0;
+    height: 320px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.offers-image-bg {
+    position: absolute;
+    width: 300px;
+    height: 300px;
+    background: rgba(190, 235, 211, 0.35);
+    border-radius: 50%;
+}
+
+.offers-right img {
+    position: relative;
+    z-index: 1;
+    width: 100%;
+    max-width: 340px;
+    height: 320px;
+    object-fit: contain;
+    filter: drop-shadow(0 10px 15px rgba(0, 0, 0, 0.12));
+    transition: transform 0.4s ease;
+}
+
+.offers-right img:hover {
+    transform: translateY(-5px);
+}
+
+/* TABLET */
+
+@media (max-width: 1024px) {
+    .offers {
+        width: 90%;
+        min-height: 340px;
+        padding: 25px 35px;
+    }
+
+    .offers-left h1 {
+        font-size: 36px;
+    }
+
+    .offers-subtitle {
+        font-size: 14px;
+    }
+
+    .offers-right {
+        height: 290px;
+    }
+
+    .offers-right img {
+        max-width: 290px;
+        height: 290px;
+    }
+
+    .offers-image-bg {
+        width: 260px;
+        height: 260px;
+    }
+}
+
+/* MOBILE */
+
+@media (max-width: 768px) {
+    .offers {
+        width: 92%;
+        min-height: auto;
+        flex-direction: column;
+        text-align: center;
+        padding: 25px 18px 12px;
+        gap: 10px;
+        border-radius: 15px;
+    }
+
+    .offers-left {
+        align-items: center;
+        gap: 9px;
+    }
+
+    .offers-left h1 {
+        font-size: 32px;
+    }
+
+    .offers-subtitle {
+        font-size: 14px;
+    }
+
+    .offers-highlight {
+        font-size: 16px;
+    }
+
+    .offers-left button {
+        min-width: 155px;
+        height: 42px;
+        font-size: 14px;
+    }
+
+    .offers-right {
+        width: 100%;
+        height: 210px;
+    }
+
+    .offers-right img {
+        max-width: 220px;
+        height: 210px;
+    }
+
+    .offers-image-bg {
+        width: 190px;
+        height: 190px;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+    .offers {
+        width: 94%;
+        padding: 22px 15px 8px;
+        margin: 18px auto;
+    }
+
+    .offers-left h1 {
+        font-size: 28px;
+    }
+
+    .offers-tag {
+        font-size: 11px;
+    }
+
+    .offers-subtitle {
+        font-size: 13px;
+    }
+
+    .offers-highlight {
+        font-size: 15px;
+    }
+
+    .offers-right {
+        height: 185px;
+    }
+
+    .offers-right img {
+        height: 185px;
+        max-width: 195px;
+    }
+
+    .offers-image-bg {
+        width: 165px;
+        height: 165px;
+    }
+}

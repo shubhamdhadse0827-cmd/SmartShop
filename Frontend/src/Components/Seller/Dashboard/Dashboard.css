@@ -1,0 +1,588 @@
+/* === SMARTSHOP SELLER DASHBOARD === */
+* {
+    box-sizing: border-box;
+}
+
+/* === TOPBAR === */
+.seller-topbar {
+    min-height: 65px;
+    padding: 12px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: linear-gradient(180deg, #ddf7ea, #ffffff 95%);
+    border-bottom: 1px solid #eeeeee;
+}
+
+.seller-topbar h2 {
+    margin: 0;
+    color: #171717;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.seller-topbar p {
+    display: block;
+    margin: 4px 0 0;
+    color: #888888;
+    font-size: 12px;
+}
+
+.seller-top-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.add-product-btn {
+    padding: 10px 17px;
+    border: none;
+    border-radius: 6px;
+    background: #ff4141;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    display: inline-block;
+    transition: 0.3s ease;
+}
+
+.add-product-btn:hover {
+    background: #e63636;
+    transform: translateY(-1px);
+}
+
+/* === DASHBOARD CONTENT === */
+.dashboard-content {
+    width: 100%;
+    max-width: 1600px;
+    margin: auto;
+    padding: 18px 24px;
+}
+
+/* ===RECOVERY CODE CARD === */
+.recovery-code-card {
+    width: 100%;
+    margin: 0 0 17px;
+    padding: 13px 18px;
+    background: #ffffff;
+    border: 1px solid #e5eee8;
+    border-left: 4px solid #e63946;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+}
+
+.recovery-code-heading {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    margin-bottom: 10px;
+}
+
+.recovery-icon {
+    width: 38px;
+    height: 38px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff0f0;
+    border-radius: 8px;
+    font-size: 19px;
+    flex-shrink: 0;
+}
+
+.recovery-code-heading h3 {
+    margin: 0 0 3px;
+    color: #222222;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+.recovery-code-heading p {
+    margin: 0;
+    color: #777777;
+    font-size: 11px;
+    line-height: 1.4;
+}
+
+/*=== Recovery Code Display === */
+.recovery-code-content {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    padding: 10px 12px;
+    background: #f7faf8;
+    border: 1px dashed #b8d8c3;
+    border-radius: 7px;
+}
+
+.recovery-code-value {
+    color: #267348;
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    word-break: break-all;
+}
+
+.recovery-code-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+/* === Recovery Buttons === */
+.recovery-copy-btn,
+.recovery-regenerate-btn,
+.recovery-generate-btn {
+    padding: 8px 13px;
+    border: none;
+    border-radius: 5px;
+    font-size: 11px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.recovery-copy-btn {
+    color: #ffffff;
+    background: #267348;
+}
+
+.recovery-copy-btn:hover {
+    background: #1d5c39;
+}
+
+.recovery-regenerate-btn {
+    color: #e63946;
+    background: #fff0f0;
+    border: 1px solid #ffd5d8;
+}
+
+.recovery-regenerate-btn:hover {
+    background: #ffe1e3;
+}
+
+.recovery-generate-btn {
+    color: #ffffff;
+    background: #e63946;
+}
+
+.recovery-generate-btn:hover {
+    background: #c92d39;
+}
+
+.recovery-copy-btn:disabled,
+.recovery-regenerate-btn:disabled,
+.recovery-generate-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+/* === Recovery Message === */
+.recovery-code-message {
+    margin: 7px 0 0;
+    color: #267348;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+/* === STATISTICS CARDS === */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 14px;
+    margin-bottom: 17px;
+}
+
+.stat-card {
+    padding: 16px;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+    transition: 0.3s ease;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.05);
+}
+
+.stat-card-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+.stat-card-top p {
+    margin: 0 0 8px;
+    color: #888888;
+    font-size: 11px;
+    font-weight: 500;
+}
+
+.stat-card-top h2 {
+    margin: 0;
+    color: #171717;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.stat-icon {
+    width: 40px;
+    height: 40px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #fff0f0;
+    color: #ff4141;
+    border-radius: 8px;
+    font-size: 19px;
+}
+
+.stat-change {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin-top: 12px;
+    font-size: 10px;
+}
+
+.stat-change span {
+    color: #16a36a;
+    font-weight: 700;
+}
+
+.stat-change p {
+    margin: 0;
+    color: #999999;
+}
+
+/* === COMMON SECTION CARDS === */
+.dashboard-chart,
+.recent-orders {
+    padding: 18px;
+    margin-bottom: 17px;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 8px;
+}
+
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.section-header h3 {
+    margin: 0 0 4px;
+    color: #171717;
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.section-header p {
+    margin: 0;
+    color: #999999;
+    font-size: 11px;
+}
+
+/* === Dropdown === */
+.section-header select {
+    padding: 7px 10px;
+    background: #ffffff;
+    border: 1px solid #eeeeee;
+    border-radius: 5px;
+    color: #555555;
+    font-size: 11px;
+    outline: none;
+    cursor: pointer;
+}
+
+.section-header select:focus {
+    border-color: #ff4141;
+}
+
+/* === LIVE SALES CHART === */
+
+.chart-container {
+width: 100%;
+height: 220px;
+display: flex;
+align-items: flex-end;
+justify-content: flex-start;
+gap: 15px;
+padding: 15px 10px 0;
+border-bottom: 1px solid #eeeeee;
+overflow-x: auto;
+overflow-y: hidden;
+}
+
+.chart-column {
+height: 100%;
+min-width: 38px;
+flex: 1;
+display: flex;
+flex-direction: column;
+align-items: center;
+justify-content: flex-end;
+gap: 8px;
+}
+
+.chart-bar {
+width: 38px;
+max-width: 100%;
+min-height: 0;
+background: #ffaaaa;
+border-radius: 5px 5px 0 0;
+transition: height 0.4s ease, background 0.3s ease;
+cursor: pointer;
+}
+
+.chart-bar:hover {
+background: #ff4141;
+}
+
+.chart-column span {
+margin-bottom: 6px;
+color: #777777;
+font-size: 10px;
+font-weight: 500;
+white-space: nowrap;
+}
+
+/* Chart loading and empty message */
+.chart-container > p {
+width: 100%;
+align-self: center;
+color: #999999;
+font-size: 13px;
+text-align: center;
+}
+
+/* === RECENT ORDERS TABLE === */
+.view-all-btn {
+    padding: 7px 10px;
+    background: transparent;
+    border: none;
+    color: #ff4141;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.view-all-btn:hover {
+    color: #e63636;
+}
+
+.orders-table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+.orders-table {
+    width: 100%;
+    min-width: 600px;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+.orders-table th {
+    padding: 11px 13px;
+    background: #f8faf9;
+    color: #888888;
+    font-size: 11px;
+    font-weight: 600;
+}
+
+.orders-table td {
+    padding: 12px 13px;
+    border-bottom: 1px solid #eeeeee;
+    color: #555555;
+    font-size: 12px;
+}
+
+.orders-table td:first-child {
+    color: #ff4141;
+    font-weight: 600;
+}
+
+.orders-table tbody tr:hover {
+    background: #fafafa;
+}
+
+/* === Order Status === */
+.order-status {
+    display: inline-block;
+    padding: 5px 9px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.order-status.delivered {
+    background: #e2f8ed;
+    color: #16965d;
+}
+
+.order-status.pending {
+    background: #fff3d8;
+    color: #c58b18;
+}
+
+.order-status.processing {
+    background: #e5efff;
+    color: #3975ce;
+}
+
+.order-status.cancelled {
+    background: #ffe5e5;
+    color: #d94444;
+}
+
+/* === RESPONSIVE DESIGN === */
+@media (max-width: 1200px) {
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 768px) {
+    .seller-topbar {
+        padding: 12px 16px;
+    }
+
+    .dashboard-content {
+        padding: 15px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .dashboard-chart,
+    .recent-orders {
+        padding: 15px;
+    }
+
+    .chart-container {
+        height: 190px;
+        gap: 10px;
+    }
+
+    .chart-column {
+        min-width: 32px;
+    }
+
+    .chart-bar {
+        width: 30px;
+    }
+}
+
+@media (max-width: 550px) {
+    .seller-topbar {
+        padding: 12px;
+        gap: 10px;
+    }
+
+    .seller-topbar h2 {
+        font-size: 15px;
+    }
+
+    .seller-top-actions {
+        gap: 8px;
+    }
+
+    .add-product-btn {
+        padding: 8px 10px;
+        font-size: 10px;
+    }
+
+    .dashboard-content {
+        padding: 12px;
+    }
+
+    .recovery-code-card {
+        padding: 12px;
+        margin-bottom: 13px;
+    }
+
+    .recovery-code-heading {
+        gap: 9px;
+    }
+
+    .recovery-code-heading h3 {
+        font-size: 13px;
+    }
+
+    .recovery-code-heading p {
+        font-size: 10px;
+    }
+
+    .recovery-code-content {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .recovery-code-value {
+        font-size: 15px;
+    }
+
+    .recovery-code-actions {
+        width: 100%;
+    }
+
+    .recovery-code-actions button {
+        flex: 1;
+    }
+
+    .stats-grid {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .stat-card {
+        padding: 14px;
+    }
+
+    .dashboard-chart,
+    .recent-orders {
+        padding: 13px;
+        margin-bottom: 13px;
+    }
+
+    .section-header {
+        gap: 8px;
+    }
+
+    .section-header h3 {
+        font-size: 14px;
+    }
+
+    .chart-container {
+    height: 170px;
+    gap: 8px;
+    padding-left: 5px;
+    padding-right: 5px;
+    }
+
+    .chart-column {
+        min-width: 28px;
+    }
+
+    .chart-bar {
+        width: 24px;
+    }
+
+    .chart-column span {
+        font-size: 9px;
+    }
+}

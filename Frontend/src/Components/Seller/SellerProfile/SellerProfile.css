@@ -1,0 +1,800 @@
+/* =========================================
+   SELLER PROFILE
+========================================= */
+
+.seller-profile-wrapper {
+    position: relative;
+}
+
+/* =========================================
+   PROFILE TRIGGER
+========================================= */
+
+.seller-profile-trigger {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    min-width: 155px;
+    padding: 8px 16px 8px 9px;
+
+    background: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 50px;
+
+    cursor: pointer;
+    transition: all 0.25s ease;
+
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.seller-profile-trigger:hover {
+    background: #fff5f5;
+    border-color: #ffbcbc;
+    box-shadow: 0 4px 14px rgba(255, 65, 65, 0.10);
+    transform: translateY(-1px);
+}
+
+.seller-profile-trigger:active {
+    transform: scale(0.98);
+}
+
+/* Small Avatar */
+
+/* Small Avatar */
+
+.seller-profile-avatar {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+
+    border-radius: 50%;
+
+    background: linear-gradient(135deg, #ff4141, #e83232);
+    color: #ffffff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 17px;
+    font-weight: 600;
+
+    overflow: hidden;
+    flex-shrink: 0;
+
+    box-shadow: 0 2px 6px rgba(255, 65, 65, 0.20);
+}
+
+.seller-profile-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+
+/* Trigger Info */
+
+/* Trigger Info */
+
+.seller-profile-trigger-info {
+    text-align: left;
+    overflow: hidden;
+}
+
+.seller-profile-trigger-info h3 {
+    margin: 0;
+    font-size: 14px;
+    font-weight: 600;
+    color: #252525;
+
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+
+    transition: color 0.2s ease;
+}
+
+.seller-profile-trigger:hover .seller-profile-trigger-info h3 {
+    color: #e63946;
+}
+
+/* =========================================
+   OVERLAY
+========================================= */
+
+.seller-profile-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(2px);
+    z-index: 999;
+    animation: sellerOverlayFade 0.25s ease;
+}
+
+
+/* =========================================
+   PROFILE DRAWER
+========================================= */
+
+.seller-profile-drawer {
+    position: fixed;
+    top: 0;
+    right: 0;
+
+    width: 380px;
+    max-width: 90vw;
+    height: 100vh;
+    height: 100dvh;
+
+    background: #fff;
+    z-index: 1000;
+
+    display: flex;
+    flex-direction: column;
+
+    overflow: hidden;
+
+    box-shadow: -5px 0 25px rgba(0, 0, 0, 0.12);
+
+    animation: sellerDrawerSlide 0.3s ease forwards;
+}
+
+
+/* =========================================
+   PROFILE DETAILS
+========================================= */
+
+.seller-profile-details {
+    flex: 1;
+    min-height: 0;
+
+    overflow-y: auto;
+    overflow-x: hidden;
+
+    padding: 24px 22px;
+    text-align: center;
+}
+
+
+/* =========================================
+   AVATAR + CLOSE BUTTON
+========================================= */
+
+.seller-profile-avatar-section {
+    position: static;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 12px;
+}
+
+
+/* Large Avatar */
+
+.seller-profile-large-avatar {
+    width: 72px;
+    height: 72px;
+
+    margin: 0;
+
+    border-radius: 50%;
+    background: #ff4141;
+    color: #fff;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    font-size: 28px;
+    font-weight: bold;
+
+    overflow: hidden;
+
+    border: 3px solid #fff;
+    box-shadow: 0 0 0 2px #ffe0e0;
+}
+
+.seller-profile-large-avatar img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Close Button */
+
+.seller-profile-close {
+    position: absolute;
+
+    top: 20px;
+    right: 20px;
+    left: auto;
+
+    transform: none;
+
+    width: 34px;
+    height: 34px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #f3f3f3;
+    color: #333;
+
+    font-size: 21px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.seller-profile-close:hover {
+    background: #ffe5e5;
+    color: #e63946;
+    transform: rotate(90deg);
+}
+
+/* =========================================
+   SELLER NAME
+========================================= */
+
+.seller-profile-details > h3 {
+    margin: 8px 0 3px;
+    font-size: 19px;
+    color: #222;
+}
+
+/* =========================================
+   PROFILE INFO
+========================================= */
+
+.seller-profile-info-item {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 4px;
+
+    padding: 10px 12px;
+    margin-bottom: 8px;
+
+    background: #f8f9f8;
+
+    border: 1px solid #eee;
+    border-radius: 10px;
+
+    text-align: left;
+}
+
+.seller-profile-info-item span {
+    font-size: 11px;
+    color: #888;
+}
+
+.seller-profile-info-item strong {
+    font-size: 13px;
+    color: #333;
+    word-break: break-word;
+}
+
+
+/* Account Status */
+
+.seller-profile-status {
+    color: #2e9d55 !important;
+}
+
+/* =========================================
+   PROFILE ACTION BUTTONS
+========================================= */
+
+.seller-profile-actions {
+    flex-shrink: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+
+    padding: 20px 24px 24px;
+
+    background: #ffffff;
+    border-top: 1px solid #f0f0f0;
+}
+
+
+.seller-update-info-btn,
+.seller-change-password-btn {
+    width: 100%;
+    height: 46px;
+
+    padding: 0 16px;
+
+    background: #ff4141;
+    color: #ffffff;
+
+    border: 1px solid #ff4141;
+    border-radius: 8px;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    cursor: pointer;
+
+    transition: background 0.2s ease,
+                border-color 0.2s ease,
+                transform 0.15s ease;
+}
+
+
+/* HOVER */
+
+.seller-update-info-btn:hover,
+.seller-change-password-btn:hover {
+    background: #e63946;
+    border-color: #e63946;
+    box-shadow: 0 4px 12px rgba(230, 50, 50, 0.18);
+    transform: translateY(-1px);
+}
+
+
+/* CLICK */
+
+.seller-update-info-btn:active,
+.seller-change-password-btn:active {
+    transform: scale(0.98);
+}
+/* =========================================
+   ANIMATIONS
+========================================= */
+
+@keyframes sellerDrawerSlide {
+    from {
+        transform: translateX(100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+@keyframes sellerOverlayFade {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .seller-profile-drawer {
+        width: 350px;
+        max-width: 88vw;
+    }
+
+    .seller-profile-details {
+        padding: 20px 16px;
+    }
+
+    .seller-profile-actions {
+        padding: 12px 16px 16px;
+    }
+
+    .seller-profile-large-avatar {
+        width: 65px;
+        height: 65px;
+        font-size: 25px;
+    }
+
+    .seller-profile-close {
+        top: 16px;
+        right: 16px;
+        left: auto;
+
+        width: 32px;
+        height: 32px;
+        font-size: 19px;
+    }
+}
+
+/* =========================================
+   SELLER UPDATE PROFILE FORM
+========================================= */
+
+.seller-update-form-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(20, 20, 20, 0.45);
+    backdrop-filter: blur(3px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    z-index: 2000;
+}
+
+.seller-update-form {
+    width: 100%;
+    max-width: 440px;
+    background: #ffffff;
+    border-radius: 16px;
+    padding: 28px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.15);
+    animation: sellerFormOpen 0.25s ease;
+}
+
+@keyframes sellerFormOpen {
+    from {
+        opacity: 0;
+        transform: translateY(15px) scale(0.97);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+/* FORM HEADING */
+
+.seller-update-form h2 {
+    font-size: 22px;
+    color: #222;
+    margin: 0 0 6px;
+}
+
+.seller-update-form > p {
+    font-size: 13px;
+    color: #777;
+    margin: 0 0 24px;
+}
+
+/* PROFILE IMAGE */
+
+.seller-update-image {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 24px;
+}
+
+.seller-update-image img {
+    width: 85px;
+    height: 85px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #ffe1e1;
+    margin-bottom: 10px;
+}
+
+.seller-update-image input[type="file"] {
+    display: none;
+}
+
+.seller-update-image label {
+    border: none;
+    background: none;
+    color: #e63946;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.seller-update-image label:hover {
+    color: #cf2937;
+}
+
+/* INPUT FIELDS */
+
+.seller-update-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 17px;
+}
+
+.seller-update-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #444;
+}
+
+.seller-update-field input {
+    width: 100%;
+    height: 43px;
+    padding: 0 12px;
+    border: 1px solid #e2e2e2;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    color: #333;
+    background: #fff;
+    transition: 0.2s ease;
+}
+
+.seller-update-field input:focus {
+    border-color: #e63946;
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.08);
+}
+
+/* FORM BUTTONS */
+
+.seller-update-form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.seller-update-form-actions button {
+    height: 42px;
+    padding: 0 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* CANCEL */
+
+.seller-update-cancel {
+    background: #fff;
+    border: 1px solid #ddd;
+    color: #555;
+}
+
+.seller-update-cancel:hover {
+    background: #f5f5f5;
+}
+
+/* SAVE */
+
+.seller-update-save {
+    background: #e63946;
+    border: 1px solid #e63946;
+    color: #fff;
+}
+
+.seller-update-save:hover {
+    background: #cf2937;
+    border-color: #cf2937;
+    transform: translateY(-1px);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+
+    .seller-update-form {
+        padding: 22px 18px;
+        border-radius: 13px;
+    }
+
+    .seller-update-form h2 {
+        font-size: 20px;
+    }
+
+    .seller-update-form-actions button {
+        flex: 1;
+        padding: 0 12px;
+    }
+}
+
+/* =========================================
+   SELLER - CHANGE PASSWORD MODAL
+========================================= */
+
+.seller-password-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(3px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10001;
+    padding: 20px;
+}
+
+.seller-password-modal {
+    width: 100%;
+    max-width: 440px;
+    background: #fff;
+    border-radius: 16px;
+    padding: 30px;
+    box-shadow: 0 15px 45px rgba(0, 0, 0, 0.18);
+    animation: sellerPasswordAppear 0.25s ease;
+}
+
+.seller-password-modal h2 {
+    font-size: 22px;
+    color: #222;
+    margin: 0 0 8px;
+}
+
+.seller-password-modal > p {
+    font-size: 13px;
+    color: #777;
+    line-height: 1.5;
+    margin: 0 0 25px;
+}
+
+/* INPUT FIELDS */
+
+.seller-password-field {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 18px;
+}
+
+.seller-password-field label {
+    font-size: 13px;
+    font-weight: 600;
+    color: #444;
+}
+
+.seller-password-field input {
+    width: 100%;
+    height: 44px;
+    padding: 0 13px;
+    border: 1px solid #e2e2e2;
+    border-radius: 8px;
+    outline: none;
+    font-size: 14px;
+    color: #333;
+    background: #fff;
+    transition: 0.2s ease;
+}
+
+.seller-password-field input:focus {
+    border-color: #e63946;
+    box-shadow: 0 0 0 3px rgba(230, 57, 70, 0.08);
+}
+
+.seller-password-field input::placeholder {
+    color: #aaa;
+    font-size: 13px;
+}
+
+/* BUTTONS */
+
+.seller-password-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.seller-password-actions button {
+    height: 42px;
+    padding: 0 20px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+/* CANCEL */
+
+.seller-password-cancel {
+    background: #fff;
+    border: 1px solid #ddd;
+    color: #555;
+}
+
+.seller-password-cancel:hover {
+    background: #f5f5f5;
+}
+
+/* SUBMIT */
+
+.seller-password-submit {
+    background: #e63946;
+    border: 1px solid #e63946;
+    color: #fff;
+}
+
+.seller-password-submit:hover {
+    background: #cf2937;
+    border-color: #cf2937;
+    transform: translateY(-1px);
+}
+
+/* ANIMATION */
+
+@keyframes sellerPasswordAppear {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 480px) {
+
+    .seller-password-modal {
+        padding: 23px 18px;
+        border-radius: 13px;
+    }
+
+    .seller-password-modal h2 {
+        font-size: 20px;
+    }
+
+    .seller-password-actions {
+        gap: 8px;
+    }
+
+    .seller-password-actions button {
+        flex: 1;
+        padding: 0 10px;
+    }
+}
+
+/* PASSWORD FORM MESSAGE */
+
+.seller-password-message {
+    padding: 11px 13px;
+    border-radius: 8px;
+    font-size: 13px;
+    line-height: 1.5;
+    margin-bottom: 18px;
+}
+
+.seller-password-message.error {
+    color: #c62828;
+    background: #fff0f0;
+    border: 1px solid #ffd0d0;
+}
+
+.seller-password-message.success {
+    color: #218838;
+    background: #effaf1;
+    border: 1px solid #c8e6ce;
+}
+
+/* PROFILE FORM MESSAGE */
+
+.seller-profile-message {
+    padding: 11px 14px;
+    margin-bottom: 16px;
+    border-radius: 6px;
+    font-size: 13px;
+    font-weight: 500;
+}
+
+.seller-profile-message.success {
+    background: #e8f8ed;
+    color: #218344;
+    border: 1px solid #b8e5c5;
+}
+
+.seller-profile-message.error {
+    background: #fdeaea;
+    color: #c62828;
+    border: 1px solid #f3b8b8;
+}

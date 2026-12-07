@@ -1,9 +1,8 @@
 import React, { useContext, useState } from 'react'
-import "../CSS/ShopCategory.css";
+import "./ShopCategory.css";
 import { ShopContext } from "../Context/ShopContext";
 import dropdown from "../assets/dropdown.png";
-import Item from '../Components/Item/Item';
-
+import Item from "../Components/Customer/Item/Item";
 const ShopCategory = (props) => {
 
   const { all_product } = useContext(ShopContext);
@@ -54,18 +53,23 @@ const ShopCategory = (props) => {
     <div className='shop-category'> 
 
       {/* <img className='shopCategory-banner' src={props.banner} alt="" /> */}
-      <video 
-        key={props.banner}
-        src={props.banner}
-
-        className="shopCategory-banner"
-        autoPlay 
-        loop 
-        muted 
-        playsInline
-      >
-  <source src={props.banner} type="video/mp4" />
-</video>
+     {props.banner.toLowerCase().includes(".gif") ? (
+  <img
+    src={props.banner}
+    className="shopCategory-banner"
+    alt="Footwear Collection"
+  />
+) : (
+  <video
+    key={props.banner}
+    src={props.banner}
+    className="shopCategory-banner"
+    autoPlay
+    loop
+    muted
+    playsInline
+  />
+)}
 
       <div className="shopCategory-indexSort">
         <p>
@@ -94,14 +98,13 @@ const ShopCategory = (props) => {
       <div className="shopCategory-product">
         {(filteredProducts.length > 0 ? filteredProducts : categoryProducts)
           .slice(0, visible)
-          .map((item, i) => (
+          .map((item) => (
           <Item
-            key={i}
+            key={item.id}
             id={item.id}
             name={item.name}
             image={item.image}
             new_price={item.new_price}
-            old_price={item.old_price}
           />
         ))}
       </div>
