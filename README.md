@@ -1,9 +1,9 @@
-🛒 SmartShop
+# 🛒 SmartShop – Full Stack E-Commerce Application
 SmartShop is a full-stack e-commerce web application developed using React.js and Spring Boot. It allows customers to browse products, manage their shopping cart, place orders, and track their purchases. It also provides a dedicated Seller Dashboard for managing products, inventory, and orders.
-🔗 Live Demo:
-https://smart-shop-kappa-two.vercel.app
 
-✨ Features
+🔗 Live Demo: https://smart-shop-kappa-two.vercel.app
+
+# ✨ Features
 • User Registration and Login with JWT Authentication.
 • Google OAuth2 Authentication.
 • Role-based access for Customers and Sellers.
@@ -15,7 +15,7 @@ https://smart-shop-kappa-two.vercel.app
 • User Profile Management.
 • Cloudinary Image Upload and Storage.
 
-🧰 Tech Stack
+# 🧰 Tech Stack
 | Part | Technology |
 |---|---|
 | Frontend | React.js, Vite |
@@ -29,7 +29,7 @@ https://smart-shop-kappa-two.vercel.app
 | Frontend Deployment | Vercel |
 | Version Control | Git, GitHub |
 
-📁 Project Structure
+# 📁 Project Structure
 SmartShop/
 │
 ├── Backend/
@@ -45,7 +45,7 @@ SmartShop/
 │
 └── README.md
 
-🚀 How to Run Locally
+# 🚀 How to Run Locally
 
 1. Clone the Repository
    git clone https://github.com/shubhamdhadse0827-cmd/SmartShop.git
@@ -63,24 +63,24 @@ SmartShop/
 
    Frontend runs on: http://localhost:5173
 
-🔑 Environment Variables
+# 🔑 Environment Variables
 Configure the following properties in your backend application.properties file.
 
 Backend Configuration
 
-# Database Configuration
+Database Configuration
 spring.datasource.url=jdbc:mysql://<HOST>:<PORT>/<DATABASE>
 spring.datasource.username=<DB_USERNAME>
 spring.datasource.password=<DB_PASSWORD>
 
-# JWT Configuration
+JWT Configuration
 jwt.secret=<YOUR_SECRET_KEY>
 
-# Google OAuth2 Configuration
+Google OAuth2 Configuration
 spring.security.oauth2.client.registration.google.client-id=<GOOGLE_CLIENT_ID>
 spring.security.oauth2.client.registration.google.client-secret=<GOOGLE_CLIENT_SECRET>
 
-# Cloudinary Configuration
+Cloudinary Configuration
 cloudinary.cloud-name=<CLOUDINARY_CLOUD_NAME>
 cloudinary.api-key=<CLOUDINARY_API_KEY>
 cloudinary.api-secret=<CLOUDINARY_API_SECRET>
@@ -89,7 +89,7 @@ Frontend Configuration
 Create a .env file inside the Frontend directory.
 VITE_API_BASE_URL=http://localhost:8080
 
-☁️ Cloud Services
+# ☁️ Cloud Services
 | Service | Purpose |
 |---|---|
 | TiDB Cloud | Cloud Database |
@@ -98,7 +98,7 @@ VITE_API_BASE_URL=http://localhost:8080
 | Vercel | Frontend Deployment |
 | Google OAuth2 | Google Authentication |
 
-👨‍💻 Author
+# 👨‍💻 Author
 Shubham Dhadse
 Java Backend Developer
 
