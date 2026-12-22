@@ -1,3 +1,4 @@
+import api from "../../../API/api";
 import React, { useState, useEffect } from "react";
 import "./SellerProfile.css";
 import { useNavigate } from "react-router-dom";
@@ -49,8 +50,6 @@ const SellerProfile = () => {
         setProfileMessageType("");
 
         try {
-            const token = localStorage.getItem("access_token");
-
             // Existing profile image URL
             let imageUrl = seller.imageUrl || "";
 
@@ -59,49 +58,20 @@ const SellerProfile = () => {
                 const imageFormData = new FormData();
                 imageFormData.append("file", selectedImage);
 
-                const uploadResponse = await fetch(
-                    "http://localhost:8080/api/images/upload",
-                    {
-                        method: "POST",
-                        headers: {
-                            Authorization: `Bearer ${token}`
-                        },
-                        body: imageFormData
-                    }
+                const uploadResponse = await api.post(
+                    "/api/images/upload", imageFormData
                 );
-
-                const uploadData = await uploadResponse.json();
-
-                if (!uploadResponse.ok) {
-                    throw new Error(uploadData.message || "Image upload failed");
-                }
-
-                imageUrl = uploadData.imageUrl;
+                imageUrl = uploadResponse.data.imageUrl;
             }
 
             // Update profile
-            const response = await fetch(
-                "http://localhost:8080/api/auth/profile",
-                {
-                    method: "PUT",
-                    headers: {
-                        "Content-Type": "application/json",
-                        "Authorization": `Bearer ${token}`
-                    },
-                    body: JSON.stringify({
-                        name: formData.name,
-                        email: formData.email,
-                        phone: formData.phone,
-                        imageUrl: imageUrl
-                    })
-                }
-            );
-
-            const data = await response.json();
-
-            if (!response.ok) {
-                throw new Error(data.message || "Failed to update profile");
-            }
+            const response = await api.put("/api/auth/profile", {
+                name: formData.name,
+                email: formData.email,
+                phone: formData.phone,
+                imageUrl: imageUrl
+            });
+            const data = response.data;
 
             setSeller((prev) => ({
                 ...prev,
@@ -182,25 +152,11 @@ const SellerProfile = () => {
         }
 
         try {
-            const token = localStorage.getItem("access_token");
-            const response = await fetch("http://localhost:8080/api/auth/change-password", {
-                method: "PUT",
-                headers: {
-                    "Content-Type": "application/json",
-                    "Authorization": `Bearer ${token}`
-                },
-
-                body: JSON.stringify({
-                    currentPassword: passwordData.currentPassword,
-                    newPassword: passwordData.newPassword
-                })
+            const response = await api.put("/api/auth/change-password", {
+                currentPassword: passwordData.currentPassword,
+                newPassword: passwordData.newPassword
             });
-
-            const data = await response.json();
-
-            if(!response.ok) {
-                throw new Error(data.message || "Failed to change password.");
-            }
+            const data = response.data;
 
             //Success message
             setPasswordMessage(data.message || "Password changed successfully.");
@@ -248,7 +204,6 @@ const SellerProfile = () => {
     };
 
     // PROFILE TOGGLE
-
     const handleProfileClick = () => {
         setShowProfile((prev) => !prev);
     };
@@ -266,13 +221,11 @@ const SellerProfile = () => {
 };
 
     // CLOSE PROFILE
-
     const handleCloseProfile = () => {
         setShowProfile(false);
     };
 
     useEffect(() => {
-
         if (showProfile) {
             document.body.style.overflow = "hidden";
         } else {
@@ -294,21 +247,9 @@ const SellerProfile = () => {
             setLoading(true);
             setError("");
         
-
         try {
-            const token = localStorage.getItem("access_token");
-            const response = await fetch("http://localhost:8080/api/auth/profile", {
-                method: "GET",
-                headers: {
-                    "Authorization": `Bearer ${token}`
-                }
-            });
-
-            if(!response.ok) {
-                throw new Error("Failed to fetch seller profile");
-            }
-
-            const data = await response.json();
+            const response = await api.get("/api/auth/profile");
+            const data = response.data;
 
             setSeller({
                 name:data.name || "seller",
@@ -385,7 +326,6 @@ const SellerProfile = () => {
 
 
                     {/* PROFILE CARD */}
-
                     <aside className="seller-profile-drawer">
 
                         {/* PROFILE DETAILS */}

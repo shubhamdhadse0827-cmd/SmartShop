@@ -1,3 +1,4 @@
+import api from "../../../API/api";
 import React, { useState, useEffect, useRef } from "react";
 import { useNavigate, useParams } from "react-router-dom";
 import "./UpdateProduct.css";
@@ -53,27 +54,10 @@ const UpdateProduct = () => {
             }
 
             try {
-
-                const response = await fetch(
-                    `http://localhost:8080/api/products/${productId}`,
-                    {
-                        method: "GET",
-                        headers: {
-                            Authorization: `Bearer ${token}`
-                        }
-                    }
-                );
-
-                const data = await response.json();
-
-                if (!response.ok) {
-                    throw new Error(
-                        data.message || "Unable to load product details."
-                    );
-                }
+                const response = await api.get(`/api/products/${productId}`);
+                const data = response.data;
 
                 // SET EXISTING PRODUCT DETAILS
-
                 setProduct({
                     productName: data.productName || "",
                     description: data.description || "",
@@ -86,21 +70,19 @@ const UpdateProduct = () => {
                 });
 
                 // SET EXISTING IMAGE URLS
-
                 setPreviews({
                     image1: data.image1Url || "",
                     image2: data.image2Url || "",
                     image3: data.image3Url || ""
                 });
-
             } catch (err) {
-
+                
                 console.error("Fetch Product Error:", err);
-
                 setError(
-                    err.message || "Something went wrong."
+                    err.response?.data?.message ||
+                    err.message ||
+                    "Something went wrong."
                 );
-
             } finally {
                 setLoading(false);
             }
@@ -110,23 +92,18 @@ const UpdateProduct = () => {
 
     }, [productId]);
 
-
     // INPUT CHANGE
-
     const handleChange = (e) => {
-
         const { name, value } = e.target;
 
         setProduct((prev) => ({
             ...prev,
             [name]: value
         }));
-
     };
 
 
     // IMAGE SELECTION
-
     const handleImageChange = (e) => {
 
         const { name, files } = e.target;
@@ -149,32 +126,23 @@ const UpdateProduct = () => {
                 ...prev,
                 [name]: URL.createObjectURL(selectedFile)
             }));
-
         }
-
     };
 
     // CLEANUP PREVIEW URLS
-
     useEffect(() => {
 
         return () => {
 
             Object.values(previews).forEach((url) => {
-
                 if (url && url.startsWith("blob:")) {
                     URL.revokeObjectURL(url);
                 }
-
             });
-
         };
-
     }, [previews]);
 
-
     // UPDATE PRODUCT
-
     const handleSubmit = async (e) => {
 
         e.preventDefault();
@@ -189,7 +157,6 @@ const UpdateProduct = () => {
 
 
         // VALIDATION
-
         if (!product.productName.trim()) {
 
             setMessage({
@@ -199,7 +166,6 @@ const UpdateProduct = () => {
 
             return;
         }
-
 
         if (!product.price || Number(product.price) <= 0) {
 
@@ -211,7 +177,6 @@ const UpdateProduct = () => {
             return;
         }
 
-
         if (!product.category.trim()) {
 
             setMessage({
@@ -221,7 +186,6 @@ const UpdateProduct = () => {
 
             return;
         }
-
 
         if (
             product.stockQuantity === "" ||
@@ -236,7 +200,6 @@ const UpdateProduct = () => {
             return;
         }
 
-
         if (words.length > 50) {
 
             setMessage({
@@ -247,9 +210,7 @@ const UpdateProduct = () => {
             return;
         }
 
-
         // EXISTING IMAGE OR NEW IMAGE REQUIRED
-
         if (!previews.image1) {
 
             setMessage({
@@ -259,7 +220,6 @@ const UpdateProduct = () => {
 
             return;
         }
-
 
         const token = localStorage.getItem("access_token");
 
@@ -273,10 +233,8 @@ const UpdateProduct = () => {
             return;
         }
 
-
         submitLock.current = true;
         setSubmitting(true);
-
 
         try {
 
@@ -290,15 +248,12 @@ const UpdateProduct = () => {
                 stockQuantity: Number(product.stockQuantity)
             };
 
-
             formData.append(
                 "product",
                 JSON.stringify(productData)
             );
 
-
             // APPEND ONLY NEWLY SELECTED IMAGES
-
             if (product.image1) {
                 formData.append("image1", product.image1);
             }
@@ -311,46 +266,8 @@ const UpdateProduct = () => {
                 formData.append("image3", product.image3);
             }
 
-
-            const response = await fetch(
-                `http://localhost:8080/api/products/${productId}/with-images`,
-                {
-                    method: "PUT",
-                    headers: {
-                        Authorization: `Bearer ${token}`
-                    },
-                    body: formData
-                }
-            );
-
-
-            const responseText = await response.text();
-
-            let result = {};
-
-            try {
-
-                result = responseText
-                    ? JSON.parse(responseText)
-                    : {};
-
-            } catch {
-
-                throw new Error(
-                    "Invalid response received from server."
-                );
-
-            }
-
-
-            if (!response.ok) {
-
-                throw new Error(
-                    result.message || "Product could not be updated."
-                );
-
-            }
-
+            const response = await api.put(`/api/products/${productId}/with-images`, formData);
+            const result = response.data;
 
             console.log("Product Updated:", result);
 
@@ -359,32 +276,29 @@ const UpdateProduct = () => {
                 text: "Product updated successfully!"
             });
 
-
         } catch (err) {
 
             console.error("Product Update Error:", err);
 
             setMessage({
                 type: "error",
-                text: err.message || "Something went wrong."
+                text: err.response?.data?.message ||
+                    err.message ||
+                    "Something went wrong."
             });
 
         } finally {
 
             submitLock.current = false;
             setSubmitting(false);
-
         }
-
     };
-
 
     const wordCount = product.description.trim()
         ? product.description.trim().split(/\s+/).filter(Boolean).length
         : 0;
 
     // LOADING SCREEN
-
     if (loading) {
 
         return (

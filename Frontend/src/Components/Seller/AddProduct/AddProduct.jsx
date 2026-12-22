@@ -1,3 +1,4 @@
+import api from "../../../API/api";
 import React, { useState, useEffect, useRef } from "react";
 import "./AddProduct.css";
 import SellerProfile from "../SellerProfile/SellerProfile";
@@ -106,7 +107,6 @@ const AddProduct = () => {
         };
     }, [previews]);
 
-    // SUBMIT FORM
 // SUBMIT FORM
 const handleSubmit = async (e) => {
     e.preventDefault();
@@ -195,51 +195,24 @@ const handleSubmit = async (e) => {
             formData.append("image3", product.image3);
         }
 
-        const response = await fetch(
-            "http://localhost:8080/api/products/with-images",
-            {
-                method: "POST",
-                headers: {
-                    Authorization: `Bearer ${token}`
-                },
-                body: formData
-            }
-        );
-
-        const responseText = await response.text();
-
-        let result = {};
-
-        try {
-            result = responseText ? JSON.parse(responseText) : {};
-        } catch {
-            throw new Error("Invalid response received from server.");
-        }
-
-        if (!response.ok) {
-            throw new Error(
-                result.message || "Product could not be added."
-            );
-        }
+        const response = await api.post("/api/products/with-images", formData);
+        const result = response.data;
 
         console.log("Product Added:", result);
-
         handleReset();
 
         setMessage({
             type: "success",
             text: "Product added successfully!"
         });
-
     } catch (error) {
 
         console.error("Product Upload Error:", error);
-
         setMessage({
             type: "error",
-            text: error.message || "Something went wrong. Please try again."
+            text: error.response?.data?.message ||
+                error.message || "Something went wrong. Please try again."
         });
-
     } finally {
         submitLock.current = false;
         setSubmitting(false);

@@ -18,7 +18,7 @@
     const navigate = useNavigate();
 
     const handleGoogleLogin = () => {
-      window.location.href = "http://localhost:8080/oauth2/authorization/google";
+      window.location.href = "https://smartshop-6ndk.onrender.com/oauth2/authorization/google";
     };
 
     const showFormMessage = (msg, type) => {
@@ -212,12 +212,22 @@
           
           {!isLogin && (
             <div className="photo-selection">
-              <span className="photo-title">Profile Photo (Optional):</span>
+              <span className="photo-title">Profile Photo:</span>
+
+              <label htmlFor="profile-photo" className="custom-file-input">
+                <span className="choose-file-btn">Choose File</span>
+
+                <span className="file-name">
+                    {photo ? photo.name : "No file selected (Optional)"}
+                </span>
+              </label>
 
               <input
+                id="profile-photo"
                 type="file"
                 accept="image/*"
                 onChange={(e) => setPhoto(e.target.files[0] || null)}
+                hidden
               />
             </div>
           )}
