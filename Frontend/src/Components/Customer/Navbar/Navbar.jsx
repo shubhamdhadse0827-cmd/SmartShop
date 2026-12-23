@@ -1,4 +1,4 @@
-import React, { useContext, useState, useEffect } from "react";
+import React, { useContext, useState, useEffect, useRef } from "react";
 import "./Navbar.css";
 import logo from "../../../assets/logo.png";
 import cart_icon from "../../../assets/cart_icon.png";
@@ -9,13 +9,18 @@ import { ShopContext } from "../../../Context/ShopContext";
 import api from "../../../API/api";
 import defaultProfile from "../../../assets/default.png";
 
-const Navbar = ({ search, setSearch }) => {
+const Navbar = () => {
+
+    const [search, setSearch] = useState("");
+    const [showSuggestions, setShowSuggestions] = useState(false);
+    const [searchSuggestions, setSearchSuggestions] = useState([]);
+    const searchRef = useRef(null);
 
     const navigate = useNavigate();
 
     const [menu, setMenu] = useState("home");
     const [showLogin, setShowLogin] = useState(false);
-    const { getTotalCartItems } = useContext(ShopContext);
+    const { getTotalCartItems, all_product } = useContext(ShopContext);
 
     const [menuOpen, setMenuOpen] = useState(false);
     const [profileImage, setProfileImage] = useState("");
@@ -74,8 +79,56 @@ const Navbar = ({ search, setSearch }) => {
 
     }, []);
 
-    // LOGOUT CONFIRMATION
+    const handleSearchChange = (value) => {
+        setSearch(value);
 
+        if (value.trim()) {
+            const filtered = all_product
+                .filter((product) =>
+                    product.name?.toLowerCase().includes(value.trim().toLowerCase())
+                )
+                .slice(0, 6);
+
+            setSearchSuggestions(filtered);
+            setShowSuggestions(true);
+        } else {
+            setSearchSuggestions([]);
+            setShowSuggestions(false);
+        }
+    };
+
+    const handleSuggestionClick = (product) => {
+        navigate(`/product/${product.id}`);
+        setSearch("");
+        setSearchSuggestions([]);
+        setShowSuggestions(false);
+    };
+
+    useEffect(() => {
+        const handleOutsideClick = (event) => {
+            if (searchRef.current && !searchRef.current.contains(event.target)) {
+                setShowSuggestions(false);
+            }
+        };
+
+        document.addEventListener("mousedown", handleOutsideClick);
+
+        return () => {
+            document.removeEventListener("mousedown", handleOutsideClick);
+        };
+    }, []);
+
+    const handleSearch = () => {
+        const searchValue = search.trim();
+
+        if (!searchValue) return;
+
+        navigate(`/search?q=${encodeURIComponent(searchValue)}`);
+        setSearch("");
+        setMenuOpen(false);
+    };
+
+    // LOGOUT CONFIRMATION
     const handleLogout = () => {
 
         localStorage.removeItem("access_token");
@@ -106,18 +159,47 @@ const Navbar = ({ search, setSearch }) => {
                     ☰
                 </div>
 
-                <div className="nav-searchbar">
+                <div className="nav-searchbar" ref={searchRef}>
 
                     <input
                         type="text"
                         placeholder="Search Products...."
                         value={search}
-                        onChange={(e) => setSearch(e.target.value)}
+                        onChange={(e) => handleSearchChange(e.target.value)}
+                        onFocus={() => {
+                            if (search.trim()) {
+                                setShowSuggestions(true);
+                            }
+                        }}
+                        onKeyDown={(e) => {
+                            if (e.key === "Enter") {
+                                handleSearch();
+                            }
+                        }}
                     />
 
-                    <button onClick={() => console.log(search)}>
+                    <button onClick={handleSearch}>
                         <FaSearch />
                     </button>
+
+                    {/* SEARCH SUGGESTIONS */}
+                    {showSuggestions && searchSuggestions.length > 0 && (
+                        <div className="search-suggestions">
+
+                            {searchSuggestions.map((product) => (
+                                <div
+                                    className="search-suggestion-item"
+                                    key={product.id}
+                                    onClick={() => handleSuggestionClick(product)}
+                                >
+                                    <img src={product.image} alt={product.name} />
+
+                                    <span>{product.name}</span>
+                                </div>
+                            ))}
+
+                        </div>
+                    )}
 
                 </div>
 

@@ -32,6 +32,7 @@ import CustomerCoupons from "./Components/Customer/Coupon/Coupon";
 import footwear_banner from "./assets/FootWearSale.mp4";
 import accessories_banner from "./assets/Accessories.mp4";
 import Reviews from "./Components/Customer/Reviews/Reviews";
+import SearchResults from "./Pages/SearchResult/SearchResults";
 
 function AppContent() {
     const location = useLocation();
@@ -42,6 +43,8 @@ function AppContent() {
       {!isSellerPage && <Navbar />}
         <Routes>
           <Route path="/" element={<Shop />} />
+
+          <Route path="/search" element={<SearchResults />} />
 
           <Route
             path="/mens"

@@ -1,0 +1,48 @@
+.search-results {
+    width: 85%;
+    margin: 50px auto;
+    min-height: 400px;
+}
+
+.search-results h2 {
+    font-size: 28px;
+    margin-bottom: 10px;
+}
+
+.search-results-count {
+    color: #777;
+    margin-bottom: 30px;
+}
+
+.search-products {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 30px 20px;
+}
+
+.no-search-results {
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.no-search-results h3 {
+    font-size: 24px;
+    margin-bottom: 10px;
+}
+
+.no-search-results p {
+    color: #777;
+}
+
+@media (max-width: 900px) {
+    .search-products {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+    .search-products {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px 12px;
+    }
+}
