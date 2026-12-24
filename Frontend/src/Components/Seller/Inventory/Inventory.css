@@ -447,6 +447,10 @@
     color: #d62828;
 }
 
+.inventory-profile {
+    display: block;
+}
+
 /* === TABLET RESPONSIVE === */
 @media (max-width: 1100px) {
 
@@ -466,67 +470,90 @@
         padding: 18px 13px;
     }
 
+    /* HEADER */
     .inventory-header {
         align-items: flex-start;
         flex-direction: column;
-        margin-bottom: 22px;
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .inventory-profile {
+        display: none !important;
     }
 
     .inventory-header h1 {
-        font-size: 23px;
+        font-size: 22px;
+        margin-bottom: 6px;
+    }
+
+    .inventory-header p {
+        font-size: 12px;
+        line-height: 1.5;
     }
 
     .inventory-date {
         padding: 9px 13px;
+        font-size: 11px;
+        border-radius: 7px;
     }
 
+    /* SUMMARY CARDS */
     .inventory-stats {
-        grid-template-columns: 1fr 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 11px;
+        margin-bottom: 20px;
     }
 
     .inventory-card {
-        min-height: 105px;
-        padding: 15px 11px;
-        gap: 10px;
+        min-width: 0;
+        min-height: 100px;
+        padding: 12px 9px;
+        gap: 9px;
     }
 
     .inventory-card-icon {
-        width: 37px;
-        height: 37px;
-        min-width: 37px;
-        border-radius: 9px;
-        font-size: 17px;
+        width: 35px;
+        height: 35px;
+        min-width: 35px;
+        border-radius: 8px;
+        font-size: 16px;
     }
 
     .inventory-card p {
-        font-size: 11px;
+        font-size: 10px;
+        margin-bottom: 5px;
     }
 
     .inventory-card h2 {
-        font-size: 21px;
+        font-size: 20px;
+        margin-bottom: 4px;
     }
 
     .inventory-card span {
-        font-size: 10px;
+        font-size: 9px;
     }
 
+    /* SECTIONS */
     .inventory-section {
-        padding: 17px 13px;
-        margin-bottom: 18px;
+        padding: 16px 13px;
+        margin-bottom: 17px;
+        border-radius: 10px;
     }
 
     .inventory-section-header {
-        align-items: flex-start;
-        margin-bottom: 17px;
+        align-items: center;
+        gap: 8px;
+        margin-bottom: 16px;
     }
 
     .inventory-section-header h2 {
-        font-size: 17px;
+        font-size: 16px;
     }
 
     .inventory-section-header p {
         font-size: 11px;
+        line-height: 1.4;
     }
 
     .alert-count,
@@ -535,46 +562,83 @@
         font-size: 10px;
     }
 
-    .stock-alert-item {
-        padding: 12px 10px;
-        gap: 8px;
-    }
-
-    .alert-product-info {
+    /* STOCK ALERTS */
+    .stock-alert-list {
         gap: 9px;
     }
 
+    .stock-alert-item {
+        padding: 11px 9px;
+        gap: 7px;
+    }
+
+    .alert-product-info {
+        gap: 8px;
+        min-width: 0;
+    }
+
     .alert-icon {
-        width: 34px;
-        height: 34px;
-        min-width: 34px;
-        font-size: 14px;
+        width: 33px;
+        height: 33px;
+        min-width: 33px;
+        font-size: 13px;
     }
 
     .alert-product-info h4 {
-        font-size: 12px;
+        font-size: 11px;
+        overflow-wrap: anywhere;
     }
 
     .alert-product-info p {
         font-size: 10px;
     }
 
+    .alert-stock-info {
+        flex-shrink: 0;
+        gap: 5px;
+    }
+
     .alert-stock-info strong {
-        font-size: 12px;
+        font-size: 11px;
     }
 
     .alert-stock-info span {
-        font-size: 10px;
+        font-size: 9px;
     }
 
+    .no-stock-alert {
+        padding: 14px 10px;
+        font-size: 11px;
+    }
+
+    /* CATEGORY STOCK */
     .category-stock-list {
         grid-template-columns: 1fr;
-        gap: 20px;
+        gap: 17px;
+    }
+
+    .category-stock-info {
+        margin-bottom: 8px;
     }
 
     .category-stock-info span,
     .category-stock-info strong {
-        font-size: 12px;
+        font-size: 11px;
+    }
+
+    .stock-progress {
+        height: 7px;
+    }
+
+    /* INVENTORY TABLE */
+    .inventory-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .inventory-table {
+        min-width: 600px;
     }
 
     .inventory-table th {
@@ -583,28 +647,89 @@
     }
 
     .inventory-table td {
-        padding: 14px 11px;
-        font-size: 12px;
+        padding: 13px 11px;
+        font-size: 11px;
+        white-space: nowrap;
     }
 
+    .inventory-status {
+        padding: 6px 10px;
+        font-size: 10px;
+    }
+
+    /* LOADING AND ERROR */
     .inventory-message {
-        padding: 35px 15px;
-        font-size: 14px;
+        padding: 30px 13px;
+        font-size: 13px;
+    }
+
+    .inventory-error {
+        padding: 15px;
+        font-size: 12px;
+        text-align: left;
     }
 }
 
 /* === SMALL MOBILE === */
 @media (max-width: 380px) {
 
+    .inventory-page {
+        padding: 15px 11px;
+    }
+
+    .inventory-header h1 {
+        font-size: 20px;
+    }
+
     .inventory-stats {
-        grid-template-columns: 1fr;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
     }
 
     .inventory-card {
-        min-height: 90px;
+        min-height: 88px;
+        padding: 10px 7px;
+        gap: 7px;
     }
 
-    .inventory-section-header {
-        flex-direction: column;
+    .inventory-card-icon {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+        font-size: 14px;
+    }
+
+    .inventory-card p {
+        font-size: 9px;
+    }
+
+    .inventory-card h2 {
+        font-size: 18px;
+    }
+
+    .inventory-card span {
+        font-size: 8px;
+    }
+
+    .inventory-section-header h2 {
+        font-size: 15px;
+    }
+
+    .alert-count,
+    .total-product-count {
+        padding: 6px 8px;
+        font-size: 9px;
+    }
+
+    .stock-alert-item {
+        padding: 10px 7px;
+    }
+
+    .alert-product-info h4 {
+        font-size: 10px;
+    }
+
+    .alert-stock-info strong {
+        font-size: 10px;
     }
 }

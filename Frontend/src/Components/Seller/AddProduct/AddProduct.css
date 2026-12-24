@@ -1,7 +1,4 @@
-/* =========================================
-   ADD PRODUCT PAGE
-========================================= */
-
+/* === ADD PRODUCT PAGE === */
 .add-product-page {
     width: 100%;
     min-height: 100vh;
@@ -10,11 +7,7 @@
     font-family: Arial, Helvetica, sans-serif;
 }
 
-
-/* =========================================
-   TOPBAR
-========================================= */
-
+/* === TOPBAR === */
 .add-product-page .seller-topbar {
     width: 100%;
     min-height: 90px;
@@ -38,11 +31,7 @@
     font-size: 13px;
 }
 
-
-/* =========================================
-   FORM CONTENT
-========================================= */
-
+/* === FORM CONTENT === */
 .add-product-content {
     width: 100%;
     max-width: 1150px;
@@ -74,11 +63,7 @@
     font-size: 12px;
 }
 
-
-/* =========================================
-   PRODUCT INPUTS
-========================================= */
-
+/* === PRODUCT INPUTS === */
 .form-grid {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -103,9 +88,7 @@
     color: #ff4141;
 }
 
-
 /* INPUT, TEXTAREA AND SELECT */
-
 .form-group input,
 .form-group textarea,
 .form-group select {
@@ -121,32 +104,24 @@
     transition: .2s;
 }
 
-
 /* INPUT AND SELECT HEIGHT */
-
 .form-group input,
 .form-group select {
     height: 39px;
 }
 
-
 /* DROPDOWN */
-
 .form-group select {
     cursor: pointer;
 }
 
-
 /* TEXTAREA */
-
 .form-group textarea {
     min-height: 75px;
     resize: vertical;
 }
 
-
 /* FOCUS EFFECT */
-
 .form-group input:focus,
 .form-group textarea:focus,
 .form-group select:focus {
@@ -154,11 +129,7 @@
     box-shadow: 0 0 0 2px #ff414120;
 }
 
-
-/* =========================================
-   DESCRIPTION
-========================================= */
-
+/* === DESCRIPTION === */
 .description-group {
     margin-top: 18px;
 }
@@ -169,11 +140,7 @@
     font-size: 11px;
 }
 
-
-/* =========================================
-   IMAGE SECTION
-========================================= */
-
+/* === IMAGE SECTION === */
 .image-grid {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -193,26 +160,19 @@
     color: #333;
 }
 
-
 /* CHOOSE IMAGE BUTTON */
-
 .image-upload-btn {
     width: 100%;
     height: 38px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     background: #fff0f0;
     color: #ff4141;
-
     border: 1px dashed #ff4141;
     border-radius: 5px;
-
     font-size: 13px;
     font-weight: 600;
-
     cursor: pointer;
     transition: .3s;
 }
@@ -222,21 +182,16 @@
     color: #fff;
 }
 
-
 /* IMAGE PREVIEW */
-
 .image-preview {
     width: 100%;
     height: 125px;
-
     display: flex;
     align-items: center;
     justify-content: center;
-
     background: #f7f8f7;
     border: 1px solid #eee;
     border-radius: 6px;
-
     overflow: hidden;
 }
 
@@ -250,17 +205,12 @@
     margin: 0;
     color: #888;
     font-size: 11px;
-
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
 }
 
-
-/* =========================================
-   ERROR MESSAGE
-========================================= */
-
+/* === ERROR MESSAGE === */
 .form-error {
     color: #e53935;
     background: #fff0f0;
@@ -270,11 +220,7 @@
     margin-bottom: 15px;
 }
 
-
-/* =========================================
-   ACTION BUTTONS
-========================================= */
-
+/* === ACTION BUTTONS === */
 .form-actions {
     display: flex;
     justify-content: flex-end;
@@ -312,7 +258,6 @@
 }
 
 /* SUCCESS AND ERROR MESSAGE */
-
 .form-message {
     width: 100%;
     padding: 13px 16px;
@@ -335,18 +280,21 @@
 }
 
 /* DISABLED BUTTON */
-
 .submit-btn:disabled {
     opacity: 0.6;
     cursor: not-allowed;
 }
 
+.add-product-profile {
+    display: block;
+}
 
-/* =========================================
-   RESPONSIVE
-========================================= */
-
+/* === RESPONSIVE === */
 @media (max-width: 768px) {
+
+    .add-product-profile {
+        display: none;
+    }
 
     .add-product-content {
         padding: 18px;
@@ -360,7 +308,6 @@
         height: 100px;
     }
 }
-
 
 @media (max-width: 550px) {
 
@@ -381,4 +328,3 @@
         padding: 10px 14px;
     }
 }
-

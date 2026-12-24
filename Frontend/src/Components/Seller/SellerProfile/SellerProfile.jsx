@@ -89,6 +89,9 @@ const SellerProfile = () => {
             setProfileMessage("Profile updated successfully.");
             setProfileMessageType("success");
 
+            setShowChangePassword(false);
+            setShowProfile(false);
+
             setTimeout(() => {
                 setShowUpdateForm(false);
                 setProfileMessage("");
@@ -281,8 +284,10 @@ const SellerProfile = () => {
             {/* PROFILE BUTTON */}
 
             <button
+                type="button"
                 className="seller-profile-trigger"
                 onClick={handleProfileClick}
+                aria-label="Open seller profile"
             >
 
                 <div className="seller-profile-avatar">

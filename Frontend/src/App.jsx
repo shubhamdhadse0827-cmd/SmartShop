@@ -33,6 +33,7 @@ import footwear_banner from "./assets/FootWearSale.mp4";
 import accessories_banner from "./assets/Accessories.mp4";
 import Reviews from "./Components/Customer/Reviews/Reviews";
 import SearchResults from "./Pages/SearchResult/SearchResults";
+import TrackOrders from "./Components/Customer/MyOrders/TrackOrders";
 
 function AppContent() {
     const location = useLocation();
@@ -68,6 +69,8 @@ function AppContent() {
           <Route path="/explore" element={<ExploreCollections />} />
 
           <Route path="/orders" element={<MyOrders />} />
+
+          <Route path="/track-orders" element={<TrackOrders />} />
 
           <Route path="/cart" element={<Cart />} />
 

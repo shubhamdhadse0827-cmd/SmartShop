@@ -133,10 +133,11 @@
                         <span>Order Overview</span>
                     </div>
 
-                    <SellerProfile />
+                    <div className="orders-profile">
+                        <SellerProfile />
+                    </div>
 
                 </div>
-
 
                 {/* SUMMARY CARDS */}
                 <div className="orders-summary-grid">
@@ -308,41 +309,42 @@
                                     filteredOrders.map((order) => (
 
                                         <tr key={order.orderId}>
-
-                                            <td className="order-id">
+                                            <td className="order-id" data-label="Order ID">
                                                 #{order.orderNumber}
                                             </td>
 
-                                            <td>
+                                            <td data-label="Customer">
                                                 <div className="customer-info">
                                                     <strong>{order.customerName}</strong>
                                                     <small>{order.customerEmail}</small>
                                                 </div>
                                             </td>
 
-                                            <td>{formatDate(order.orderDate)}</td>
+                                            <td data-label="Order Date">
+                                                {formatDate(order.orderDate)}
+                                            </td>
 
-                                            <td>
+                                            <td data-label="Product">
                                                 {order.orderItems?.map((item) => item.productName).join(", ")}
                                             </td>
 
-                                            <td className="order-amount">
+                                            <td className="order-amount" data-label="Amount">
                                                 ₹{Number(order.totalAmount).toLocaleString("en-IN")}
                                             </td>
 
-                                            <td>
+                                            <td data-label="Payment">
                                                 <span className={`payment-badge ${order.paymentStatus.toLowerCase()}`}>
                                                     {order.paymentStatus}
                                                 </span>
                                             </td>
 
-                                            <td>
+                                            <td data-label="Status">
                                                 <span className={`order-status-badge ${order.orderStatus.toLowerCase()}`}>
                                                     {order.orderStatus}
                                                 </span>
                                             </td>
 
-                                            <td>
+                                            <td data-label="Action">
                                                 <button
                                                     className="view-order-btn"
                                                     onClick={() => setSelectedOrder(order)}
@@ -350,7 +352,6 @@
                                                     View Details
                                                 </button>
                                             </td>
-
                                         </tr>
                                     ))
 

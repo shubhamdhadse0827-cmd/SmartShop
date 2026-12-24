@@ -3,13 +3,14 @@
     width: 100%;
     min-height: 100vh;
     display: flex;
+    flex-direction: row;
     background: #f7f8f7;
     color: #171717;
     font-family: Arial, Helvetica, sans-serif;
 }
 
 /* === SIDEBAR === */
-.seller-sidebar {
+.seller-desktop-sidebar {
     width: 255px;
     height: 100vh;
     position: sticky;
@@ -22,12 +23,12 @@
     z-index: 10;
 }
 
-.seller-logo {
+.seller-desktop-logo {
     padding: 25px 24px;
     border-bottom: 1px solid #eeeeee;
 }
 
-.seller-logo h2 {
+.seller-desktop-logo h2 {
     margin: 0;
     font-size: 26px;
     font-weight: 700;
@@ -35,11 +36,11 @@
     letter-spacing: 0.5px;
 }
 
-.seller-logo h2 span {
+.seller-desktop-logo h2 span {
     color: #ff4141;
 }
 
-.seller-logo p {
+.seller-desktop-logo p {
     margin: 7px 0 0;
     color: #999999;
     font-size: 12px;
@@ -82,8 +83,23 @@
     background: #f7f8f7;
 }
 
+.seller-topbar {
+    display: none;
+}
+
+.seller-layout-body {
+    display: flex;
+    flex: 1;
+    min-width: 0;
+}
+
+.seller-mobile-sidebar,
+.seller-menu-overlay {
+    display: none;
+}
+
 /* === LOGOUT BUTTON - SAME AS SIDEBAR LINKS === */
-.seller-sidebar button.sidebar-link.logout-btn {
+.seller-desktop-sidebar button.sidebar-link.logout-btn {
     background: transparent;
     color: #555555;
     border: none;
@@ -98,8 +114,7 @@
 }
 
 /* HOVER EFFECT */
-
-.seller-sidebar button.sidebar-link.logout-btn:hover {
+.seller-desktop-sidebar button.sidebar-link.logout-btn:hover {
     background: #ff4141;
     color: #ffffff;
 }
@@ -201,29 +216,215 @@
     }
 }
 
-/* === RESPONSIVE === */
-@media (max-width: 768px) {
-    .seller-sidebar {
-        width: 190px;
-    }
-
-    .sidebar-link {
-        font-size: 12px;
-    }
+.seller-topbar-logo {
+    display: none;
 }
 
-@media (max-width: 550px) {
+.seller-topbar-actions {
+    display: none;
+}
+
+/* === RESPONSIVE === */
+@media (max-width: 768px) {
+
+     /* MAIN LAYOUT */
     .seller-dashboard {
+        display: flex;
         flex-direction: column;
-    }
-
-    .seller-sidebar {
-        position: relative;
         width: 100%;
-        height: auto;
+        min-height: 100vh;
     }
 
-    .sidebar-bottom {
+    .seller-desktop-sidebar {
+        display: none !important;
+    }
+
+    .seller-layout-body {
+        display: block;
+        width: 100%;
+        min-height: calc(100vh - 68px);
+    }
+
+    /* TOP NAVBAR */
+    .seller-topbar {
+        display: flex;
+        width: 100%;
+        height: 60px;
+        min-height: 60px;
+        padding: 0 12px;
+        align-items: center;
+        justify-content: space-between;
+        box-sizing: border-box;
+        background: linear-gradient(120deg, #e4fff1, #ffffff);
+        position: sticky;
+        top: 0;
+        z-index: 100;
+    }
+
+    .seller-topbar-logo {
+        display: block;
+        flex-shrink: 0;
+    }
+
+    .seller-topbar-logo h2 {
+        margin: 0;
+        font-size: 27px;
+        line-height: 1.2;
+        font-weight: 700;
+    }
+
+    .seller-topbar-logo h2 span {
+        color: #ff4141;
+    }
+
+    .seller-topbar-logo p {
+        display: block;
+        margin: 2px 0 0;
+        font-size: 11px;
+        letter-spacing: 1.7px;
+        color: #777777;
+    }
+
+    /* PROFILE + HAMBURGER */
+    .seller-topbar-actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-shrink: 0;
+    }
+
+    .seller-topbar .seller-profile-trigger-info {
         display: none;
+    }
+
+    .seller-topbar .seller-profile-trigger {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        min-width: 32px;
+        padding: 0;
+        border: none;
+        background: transparent;
+        box-shadow: none;
+    }
+
+    .seller-topbar .seller-profile-avatar {
+        width: 30px;
+        height: 30px;
+        min-width: 30px;
+    }
+
+    /* RIGHT SIDE MOBILE DRAWER */
+    .seller-mobile-sidebar {
+        display: flex;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 230px;
+        max-width: 78vw;
+        height: 100vh;
+        height: 100dvh;
+        z-index: 1001;
+        flex-direction: column;
+        background: #ffffff;
+        border: none;
+        box-shadow: -5px 0 20px rgba(0, 0, 0, 0.12);
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+    }
+
+    .seller-mobile-sidebar.mobile-active {
+        transform: translateX(0);
+    }
+
+    .seller-mobile-sidebar button.sidebar-link.logout-btn {
+        background: transparent;
+        color: #555555;
+        border: none;
+        outline: none;
+        font-family: Arial, Helvetica, sans-serif;
+        text-align: left;
+        cursor: pointer;
+        appearance: none;
+        -webkit-appearance: none;
+    }
+
+    /* HOVER EFFECT */
+    .seller-mobile-sidebar button.sidebar-link.logout-btn:hover {
+        background: #ff4141;
+        color: #ffffff;
+    }
+
+    /* HAMBURGER BUTTON */
+    .seller-menu-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border: none;
+        background: transparent;
+        font-size: 25px;
+        cursor: pointer;
+    }
+
+    /* CLOSE BUTTON */
+    .seller-sidebar-close {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        align-self: flex-end;
+        width: 36px;
+        height: 36px;
+        margin: 13px 13px 0 0;
+        border: none;
+        border-radius: 50%;
+        background: #f3f3f3;
+        color: #333;
+        font-size: 23px;
+        cursor: pointer;
+        transition: all 0.3s ease;
+    }
+
+    .seller-sidebar-close:hover {
+        background: #ffe5e5;
+        color: #e63946;
+        transform: rotate(90deg);
+    }
+
+    /* MOBILE SIDEBAR LINKS */
+    .seller-mobile-sidebar .sidebar-links {
+        flex: 1;
+        padding: 18px 12px;
+        overflow-y: auto;
+    }
+
+    .seller-mobile-sidebar .sidebar-link {
+        width: 100%;
+        padding: 13px;
+        margin-bottom: 5px;
+        font-size: 14px;
+        box-sizing: border-box;
+    }
+
+    /* BACKGROUND OVERLAY */
+    .seller-menu-overlay {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.4);
+        z-index: 1000;
+    }
+
+    /* MAIN CONTENT */
+    .seller-main {
+        display: block;
+        width: 100%;
+        max-width: 100%;
+        min-width: 0;
+        padding: 0 5px;
+        box-sizing: border-box;
     }
 }

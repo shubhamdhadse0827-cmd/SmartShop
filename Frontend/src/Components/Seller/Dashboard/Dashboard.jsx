@@ -6,6 +6,8 @@ import SellerProfile from "../SellerProfile/SellerProfile";
 
 const Dashboard = () => {
     const [totalProducts, setTotalProducts] = useState(0);
+    const [orders, setOrders] = useState([]);
+    const [ordersLoading, setOrdersLoading] = useState(true);
 
     const [orderSummary, setOrderSummary] = useState({
         totalOrders: 0,
@@ -72,8 +74,27 @@ const Dashboard = () => {
             }
         };
 
+        const fetchRecentOrders = async () => {
+            try {
+                const response = await api.get("/api/orders/seller/my-orders");
+
+                const sortedOrders = [...response.data].sort(
+                    (a, b) => new Date(b.orderDate) - new Date(a.orderDate)
+                );
+
+                setOrders(sortedOrders.slice(0, 5));
+
+            } catch (error) {
+                console.error("Error fetching recent orders:", error);
+                setOrders([]);
+            } finally {
+                setOrdersLoading(false);
+            }
+        };
+
         fetchTotalProducts();
         fetchOrderSummary();
+        fetchRecentOrders();
     }, []);
 
     const fetchSalesData = async () => {
@@ -122,20 +143,10 @@ const Dashboard = () => {
         }
     };
 
-    const orders = [
-        { id: "#SS1001", customer: "Rahul Sharma", date: "06 Nov 2026", amount: "₹2,500", status: "Delivered" },
-        { id: "#SS1002", customer: "Amit Verma", date: "06 Nov 2026", amount: "₹1,800", status: "Pending" },
-        { id: "#SS1003", customer: "Priya Singh", date: "05 Nov 2026", amount: "₹3,200", status: "Processing" },
-        { id: "#SS1004", customer: "Rohit Patel", date: "05 Nov 2026", amount: "₹950", status: "Cancelled" },
-        { id: "#SS1005", customer: "Sneha Gupta", date: "04 Nov 2026", amount: "₹4,500", status: "Delivered" }
-    ];
-
-    
-
     return (
         <>
             {/* TOPBAR */}
-            <header className="seller-topbar">
+            <header className="seller-dashboard-header">
 
                 <div>
                     <h2>Welcome to SmartShop! 👋</h2>
@@ -147,7 +158,9 @@ const Dashboard = () => {
                         + Add New Product
                     </Link>
 
-                    <SellerProfile />
+                    <div className="dashboard-profile-desktop">
+                        <SellerProfile />
+                    </div>
                 </div>
 
             </header>
@@ -339,24 +352,51 @@ const Dashboard = () => {
 
                             <tbody>
 
-                                {orders.map((order, index) => (
+                                {ordersLoading ? (
 
-                                    <tr key={index}>
-
-                                        <td>{order.id}</td>
-                                        <td>{order.customer}</td>
-                                        <td>{order.date}</td>
-                                        <td>{order.amount}</td>
-
-                                        <td>
-                                            <span className={`order-status ${order.status.toLowerCase()}`}>
-                                                {order.status}
-                                            </span>
+                                    <tr>
+                                        <td colSpan="5" className="no-orders">
+                                            Loading orders...
                                         </td>
-
                                     </tr>
 
-                                ))}
+                                ) : orders.length > 0 ? (
+
+                                    orders.map((order) => (
+
+                                        <tr key={order.orderId}>
+                                            <td data-label="Order ID">#{order.orderNumber}</td>
+                                            <td data-label="Customer">{order.customerName}</td>
+                                            <td data-label="Date">
+                                                {order.orderDate
+                                                    ? new Date(order.orderDate).toLocaleDateString("en-IN", {
+                                                        day: "2-digit",
+                                                        month: "short",
+                                                        year: "numeric"
+                                                    })
+                                                    : "N/A"}
+                                            </td>
+                                            <td data-label="Amount">
+                                                ₹{Number(order.totalAmount).toLocaleString("en-IN")}
+                                            </td>
+                                            <td data-label="Status">
+                                                <span className={`order-status ${order.orderStatus.toLowerCase()}`}>
+                                                    {order.orderStatus}
+                                                </span>
+                                            </td>
+                                        </tr>
+
+                                    ))
+
+                                ) : (
+
+                                    <tr>
+                                        <td colSpan="5" className="no-orders">
+                                            No orders found.
+                                        </td>
+                                    </tr>
+
+                                )}
 
                             </tbody>
 

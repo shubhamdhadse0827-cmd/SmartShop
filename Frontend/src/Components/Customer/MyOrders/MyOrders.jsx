@@ -77,11 +77,22 @@ const MyOrders = () => {
             {orders.length === 0 ? (
 
                 <div className="empty-orders">
+                    <div className="empty-orders-icon">🛍️</div>
+
                     <h3>No Orders Yet!</h3>
+
                     <p>
                         You haven't placed any orders yet.
-                        Start shopping to see your orders here.
+                        Place your first order to start tracking
+                        your purchases here.
                     </p>
+
+                    <button
+                        className="start-shopping-btn"
+                        onClick={() => window.location.href = "/"}
+                    >
+                        Start Shopping
+                    </button>
                 </div>
 
             ) : (

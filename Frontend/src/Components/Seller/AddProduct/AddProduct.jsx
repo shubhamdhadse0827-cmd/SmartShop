@@ -235,7 +235,9 @@ const handleSubmit = async (e) => {
                     <p>Add your product details to SmartShop.</p>
                 </div>
 
-                <SellerProfile />
+                <div className="add-product-profile">
+                    <SellerProfile />
+                </div>
 
             </header>
 

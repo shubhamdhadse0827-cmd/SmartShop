@@ -4,7 +4,7 @@
 }
 
 /* === TOPBAR === */
-.seller-topbar {
+.seller-dashboard-header {
     min-height: 65px;
     padding: 12px 24px;
     display: flex;
@@ -14,14 +14,14 @@
     border-bottom: 1px solid #eeeeee;
 }
 
-.seller-topbar h2 {
+.seller-dashboard-header h2 {
     margin: 0;
     color: #171717;
     font-size: 20px;
     font-weight: 700;
 }
 
-.seller-topbar p {
+.seller-dashboard-header p {
     display: block;
     margin: 4px 0 0;
     color: #888888;
@@ -455,19 +455,75 @@ text-align: center;
     }
 }
 
+/* =========================================
+   DASHBOARD RESPONSIVE DESIGN
+========================================= */
+
 @media (max-width: 768px) {
-    .seller-topbar {
-        padding: 12px 16px;
+
+    /* Hide dashboard profile on mobile */
+    .dashboard-profile-desktop {
+        display: none;
     }
 
+    /* Dashboard Header */
+    .seller-dashboard-header {
+        min-height: auto;
+        padding: 14px 16px;
+        gap: 12px;
+        flex-wrap: wrap;
+    }
+
+    .seller-dashboard-header h2 {
+        font-size: 18px;
+    }
+
+    .seller-dashboard-header p {
+        font-size: 11px;
+    }
+
+    .seller-top-actions {
+        gap: 8px;
+    }
+
+    .add-product-btn {
+        padding: 9px 13px;
+        font-size: 11px;
+    }
+
+    /* Dashboard Content */
     .dashboard-content {
         padding: 15px;
+    }
+
+    /* Recovery Card */
+    .recovery-code-card {
+        padding: 13px;
+    }
+
+    .recovery-code-heading h3 {
+        font-size: 14px;
+    }
+
+    .recovery-code-content {
+        gap: 10px;
+    }
+
+    /* Statistics */
+    .stats-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
     }
 
     .stat-card {
         padding: 14px;
     }
 
+    .stat-card-top h2 {
+        font-size: 20px;
+    }
+
+    /* Chart */
     .dashboard-chart,
     .recent-orders {
         padding: 15px;
@@ -487,22 +543,83 @@ text-align: center;
     }
 }
 
-@media (max-width: 550px) {
-    .seller-topbar {
-        padding: 12px;
-        gap: 10px;
+/* === MOBILE RECENT ORDERS === */
+
+@media (max-width: 600px) {
+
+    .orders-table-wrapper {
+        overflow-x: visible;
     }
 
-    .seller-topbar h2 {
-        font-size: 15px;
+    .orders-table {
+        min-width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 10px;
     }
 
-    .seller-top-actions {
-        gap: 8px;
+    .orders-table thead {
+        display: none;
+    }
+
+    .orders-table tbody tr {
+        display: block;
+        padding: 10px 12px;
+        background: #ffffff;
+        border: 1px solid #eeeeee;
+        border-radius: 8px;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
+    }
+
+    .orders-table td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 9px 0;
+        border-bottom: 1px solid #f1f1f1;
+        font-size: 11px;
+        text-align: right;
+    }
+
+    .orders-table td:last-child {
+        border-bottom: none;
+    }
+
+    .orders-table td::before {
+        content: attr(data-label);
+        color: #888888;
+        font-size: 11px;
+        font-weight: 600;
+        text-align: left;
+    }
+
+    .orders-table td:first-child {
+        color: #ff4141;
+    }
+
+    .orders-table tbody tr:hover {
+        background: #ffffff;
+    }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+
+    .seller-dashboard-header {
+        padding: 13px 12px;
+    }
+
+    .seller-dashboard-header h2 {
+        font-size: 16px;
+    }
+
+    .seller-dashboard-header p {
+        font-size: 10px;
     }
 
     .add-product-btn {
-        padding: 8px 10px;
+        padding: 8px 11px;
         font-size: 10px;
     }
 
@@ -512,11 +629,10 @@ text-align: center;
 
     .recovery-code-card {
         padding: 12px;
-        margin-bottom: 13px;
     }
 
     .recovery-code-heading {
-        gap: 9px;
+        align-items: flex-start;
     }
 
     .recovery-code-heading h3 {
@@ -528,12 +644,8 @@ text-align: center;
     }
 
     .recovery-code-content {
-        align-items: flex-start;
         flex-direction: column;
-    }
-
-    .recovery-code-value {
-        font-size: 15px;
+        align-items: flex-start;
     }
 
     .recovery-code-actions {
@@ -542,36 +654,71 @@ text-align: center;
 
     .recovery-code-actions button {
         flex: 1;
+        padding: 8px 7px;
+        font-size: 10px;
+    }
+
+    .recovery-code-value {
+        font-size: 15px;
     }
 
     .stats-grid {
-        grid-template-columns: 1fr;
-        gap: 10px;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 9px;
     }
 
     .stat-card {
-        padding: 14px;
+        padding: 11px;
+    }
+
+    .stat-card-top {
+        gap: 5px;
+    }
+
+    .stat-card-top p {
+        font-size: 10px;
+    }
+
+    .stat-card-top h2 {
+        font-size: 18px;
+        word-break: break-word;
+    }
+
+    .stat-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 16px;
+    }
+
+    .stat-change {
+        flex-wrap: wrap;
+        gap: 4px;
+        font-size: 9px;
     }
 
     .dashboard-chart,
     .recent-orders {
-        padding: 13px;
+        padding: 12px;
         margin-bottom: 13px;
-    }
-
-    .section-header {
-        gap: 8px;
     }
 
     .section-header h3 {
         font-size: 14px;
     }
 
+    .section-header p {
+        font-size: 10px;
+    }
+
+    .section-header select {
+        padding: 6px 7px;
+        font-size: 10px;
+    }
+
     .chart-container {
-    height: 170px;
-    gap: 8px;
-    padding-left: 5px;
-    padding-right: 5px;
+        height: 170px;
+        gap: 8px;
+        padding: 12px 5px 0;
     }
 
     .chart-column {
@@ -584,5 +731,9 @@ text-align: center;
 
     .chart-column span {
         font-size: 9px;
+    }
+
+    .orders-table {
+        min-width: 560px;
     }
 }

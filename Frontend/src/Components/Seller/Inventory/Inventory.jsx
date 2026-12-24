@@ -68,7 +68,9 @@ const Inventory = () => {
                     <span>Inventory Overview</span>
                 </div>
 
-                <SellerProfile />
+                <div className="inventory-profile">
+                    <SellerProfile />
+                </div>
         
             </div>
 

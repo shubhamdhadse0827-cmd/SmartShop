@@ -637,6 +637,10 @@
     background: #c92534;
 }
 
+.orders-profile {
+    display: block;
+}
+
 /* === TABLET RESPONSIVE === */
 @media (max-width: 1100px) {
 
@@ -654,6 +658,10 @@
 /* === MOBILE RESPONSIVE === */
 @media (max-width: 600px) {
 
+    .orders-profile {
+        display: none !important;
+    }
+
     .seller-orders-page {
         padding: 18px 13px;
     }
@@ -665,9 +673,15 @@
     }
 
     .orders-header-right {
-        width: 100%;
-        justify-content: space-between;
-        flex-wrap: wrap;
+        width: auto;
+        justify-content: flex-start;
+        align-items: center;
+        gap: 10px;
+        padding: 7px 11px;
+        background: #fff;
+        border: 1px solid #eee;
+        border-radius: 20px;
+        font-size: 12px;
     }
 
     .orders-header h1 {
@@ -712,21 +726,42 @@
     }
 
     .orders-filter-section {
-        align-items: stretch;
-        flex-direction: column;
-        padding: 15px;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        align-items: center;
         gap: 10px;
+        padding: 14px 15px;
     }
 
-    .orders-search-box,
-    .orders-filter-section select,
-    .orders-date-filter,
-    .reset-filters-btn {
+    .orders-search-box {
+        grid-column: 1 / -1;
         width: 100%;
         max-width: 100%;
         min-width: 0;
     }
 
+    .orders-filter-section select,
+    .orders-date-filter,
+    .reset-filters-btn {
+        width: 100%;
+        min-width: 0;
+        max-width: 100%;
+        height: 42px;
+    }
+
+    .orders-filter-section select {
+        padding: 0 8px;
+        font-size: 11px;
+    }
+
+    .orders-date-filter {
+        padding: 0 8px;
+        font-size: 11px;
+    }
+
+    .reset-filters-btn {
+        padding: 0 10px;
+    }
     .order-modal-overlay {
         padding: 12px;
     }
@@ -741,20 +776,94 @@
         padding: 14px 17px;
     }
 
+    /* MOBILE TABLE - HORIZONTAL SCROLL */
+    .orders-table-wrapper {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    .orders-table {
+        width: 100%;
+        min-width: 950px;
+        border-collapse: collapse;
+    }
+
+    .orders-table thead {
+        display: table-header-group;
+    }
+
+    .orders-table tbody tr {
+        display: table-row;
+    }
+
+    .orders-table td {
+        display: table-cell;
+        white-space: nowrap;
+        padding: 13px 12px;
+    }
+
+    .orders-table th {
+        padding: 13px 12px;
+    }
+
 }
 
 /* === SMALL MOBILE === */
 @media (max-width: 380px) {
 
-    .orders-summary-grid {
-        grid-template-columns: 1fr;
+    .seller-orders-page {
+        padding: 14px 12px;
     }
 
-    .order-summary-card {
-        min-height: 85px;
+    .orders-header {
+        gap: 9px;
+        margin-bottom: 17px;
     }
 
     .orders-header h1 {
         font-size: 20px;
+        margin-bottom: 5px;
     }
+
+    .orders-header p {
+        font-size: 11px;
+        line-height: 1.4;
+    }
+
+    .orders-header-right {
+        width: auto;
+        justify-content: flex-start;
+        gap: 10px;
+        font-size: 12px;
+    }
+
+    .orders-summary-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 10px;
+        margin-bottom: 18px;
+    }
+
+    .order-summary-card {
+        min-height: 88px;
+        padding: 10px 8px;
+        gap: 8px;
+    }
+
+    .summary-icon {
+        width: 32px;
+        height: 32px;
+        font-size: 15px;
+        border-radius: 8px;
+    }
+
+    .order-summary-card p {
+        font-size: 9px;
+        margin-bottom: 5px;
+    }
+
+    .order-summary-card h2 {
+        font-size: 19px;
+    }
+
 }
